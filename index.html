@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <title>Pantaz Co. Site Catalog</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Pantaz Co. builds websites for local trades in Southwestern Ontario. Pick your trade, compare Standard vs. Premium, and see real pricing — one link, no separate demos to send." />
+<meta name="description" content="Pantaz Co. builds websites for local trades in Southwestern Ontario. Pick your trade, compare Standard vs. Showcase, and see real pricing — one link, no separate demos to send." />
 <meta property="og:title" content="Pantaz Co. Site Catalog" />
-<meta property="og:description" content="Pick your trade, compare Standard vs. Premium, and see real pricing — Pantaz Co. builds sites for local trades in Southwestern Ontario." />
+<meta property="og:description" content="Pick your trade, compare Standard vs. Showcase, and see real pricing — Pantaz Co. builds sites for local trades in Southwestern Ontario." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400..900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
@@ -68,6 +68,12 @@
   .cover h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.05; letter-spacing: -.02em; font-weight: 900; }
   .cover h1 em { color: var(--safety); font-style: normal; }
   .cover p { color: var(--paper-dim); font-size: 17px; margin-top: 16px; }
+
+  /* ---- why a website at all ---- */
+  .why-web { padding: 0 0 34px; }
+  .why-web h2 { font-size: clamp(22px, 3.2vw, 30px); margin: 4px 0 12px; letter-spacing: -.01em; }
+  .why-web > p { color: var(--paper-dim); font-size: 15.5px; margin-bottom: 4px; }
+  .why-web .timeline-list { margin-top: 18px; }
 
   /* ---- base, not ceiling ---- */
   .base-not-ceiling {
@@ -170,6 +176,16 @@
   .price-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
   .price-list li { font-size: 13.5px; color: var(--paper-dim); padding-left: 18px; position: relative; }
   .price-list li::before { content: "—"; position: absolute; left: 0; color: var(--paper-faint); }
+
+  /* upkeep/retainer breakdown inside each price card */
+  .retainer-split { margin-top: 15px; border-top: 1px solid var(--line); padding-top: 13px; }
+  .retainer-split .rs-head {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--paper-faint); margin: 0 0 9px;
+  }
+  .retainer-split dl { margin: 0; display: flex; flex-direction: column; gap: 9px; }
+  .retainer-split dt { font-size: 13px; font-weight: 700; color: var(--paper); }
+  .retainer-split dd { margin: 3px 0 0; font-size: 12.5px; color: var(--paper-dim); line-height: 1.45; }
 
   .founding-banner {
     border: 1px dashed var(--safety); background: rgba(194,84,42,.08); border-radius: var(--radius);
@@ -300,14 +316,26 @@
   </header>
 
   <section class="cover">
-    <h1>This is what <em>your</em> site could look like.</h1>
-    <p>Pick your trade below, then compare the Standard build against Premium. Everything you see runs off one page — no separate links to send. When something clicks, get in touch and I'll build the real thing around your business.</p>
+    <h1>A website that makes your business look as good as <em>your work</em>.</h1>
+    <p>Websites for local trades across Southwestern Ontario. I build it, launch it, and handle the technical side — you just run your business. Pick your trade below and see what yours could look like.</p>
+  </section>
+
+  <section class="why-web">
+    <span class="picker-label">Why a website at all</span>
+    <h2>Someone hears about you. Then they look you up.</h2>
+    <p>Most of your work probably comes from referrals and word of mouth already — that part works. The question is what someone finds in the gap between hearing your name and picking up the phone.</p>
+    <ol class="timeline-list">
+      <li><span class="timeline-num">1</span><span><strong>Someone hears about you</strong> — a neighbour recommends you, or they see your truck on the street.</span></li>
+      <li><span class="timeline-num">2</span><span><strong>They look you up</strong> — your name goes into Google or Facebook before anyone calls a stranger to their house.</span></li>
+      <li><span class="timeline-num">3</span><span><strong>They find your site</strong> — what you do, where you work, what your finished jobs look like, what other customers said.</span></li>
+      <li><span class="timeline-num">4</span><span><strong>They call you</strong> — because you looked like a real business instead of a dead end.</span></li>
+    </ol>
   </section>
 
   <section class="base-not-ceiling">
     <p class="bnc-eyebrow">A note before you pick</p>
     <h2>This is the base — not the ceiling.</h2>
-    <p>Every color, section, and animation on this page is a starting point, not a limit. Want more motion than Premium shows here? Less? A different layout, extra pages, a custom interaction built just for you? All of it's on the table. Your site is built around your business, so it won't look like anyone else's — including the other five trades you can preview right here.</p>
+    <p>Every color, section, and animation on this page is a starting point, not a limit. Want more motion than Showcase shows here? Less? A different layout, extra pages, a custom interaction built just for you? All of it's on the table. Your site is built around your business, so it won't look like anyone else's — including the other five trades you can preview right here.</p>
   </section>
 
   <section class="picker">
@@ -322,11 +350,21 @@
           <li>Fast, mobile-first single-page site</li>
           <li>Services, testimonials, contact form &amp; map</li>
           <li>Completely hands-off — the technical setup happens on my end, you never have to think about it</li>
-          <li>Retainer optional — $40/mo for your first 6 months as a founding client (then $100/mo). Includes hosting, support, and 2 free small edits a month — need more? $15–$45 per extra edit. Skip the retainer entirely and pay $45 for a small edit or $150 for a large one.</li>
         </ul>
+        <div class="retainer-split">
+          <p class="rs-head">Upkeep — optional either way</p>
+          <dl>
+            <dt>Founding client · $40/mo</dt>
+            <dd>Your first 6 months, then $100/mo. Hosting, support, and unlimited small edits — forever, even after the rate moves up.</dd>
+            <dt>After the founding round · $100/mo</dt>
+            <dd>Hosting, support, and 2 small edits a month. Extra edits $15–$45 each.</dd>
+            <dt>No retainer</dt>
+            <dd>$45 a small edit, $150 a large one, only when you want one. Hosting becomes yours to arrange — I'll point you the right way.</dd>
+          </dl>
+        </div>
       </div>
       <div class="price-card" id="cardPremium" role="tab" tabindex="0" aria-pressed="false">
-        <div class="price-tier-row"><p class="price-tier">Premium</p><span class="price-picked">SELECTED</span></div>
+        <div class="price-tier-row"><p class="price-tier">Showcase</p><span class="price-picked">SELECTED</span></div>
         <p class="price-amount"><span class="price-was">$2,000</span>$500</p>
         <p class="price-sub">founding price · one-time build</p>
         <p class="price-tagline">Same site, with scroll motion and animated stats that make your work stand out.</p>
@@ -334,8 +372,18 @@
           <li>Everything in Standard</li>
           <li>Scroll animation &amp; polished motion throughout</li>
           <li>Photo direction — guidance on getting shots that put your work in the best light</li>
-          <li>Retainer optional — $40/mo for your first 6 months as a founding client (then $100/mo). Includes hosting, support, and 2 free small edits a month — need more? $15–$45 per extra edit. Skip the retainer entirely and pay $45 for a small edit or $150 for a large one.</li>
         </ul>
+        <div class="retainer-split">
+          <p class="rs-head">Upkeep — optional either way</p>
+          <dl>
+            <dt>Founding client · $40/mo</dt>
+            <dd>Your first 6 months, then $100/mo. Hosting, support, and unlimited small edits — forever, even after the rate moves up.</dd>
+            <dt>After the founding round · $100/mo</dt>
+            <dd>Hosting, support, and 2 small edits a month. Extra edits $15–$45 each.</dd>
+            <dt>No retainer</dt>
+            <dd>$45 a small edit, $150 a large one, only when you want one. Hosting becomes yours to arrange — I'll point you the right way.</dd>
+          </dl>
+        </div>
       </div>
     </div>
 
@@ -343,11 +391,11 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>
       <div>
         <div class="founding-head-row">
-          <h3>Founding client discount</h3>
+          <h3>Founding Client Program</h3>
           <!-- Update this count as founding clients sign on -->
           <span class="founding-progress">0 / 10 spots filled</span>
         </div>
-        <p>I'm taking on my first ten clients to build out my portfolio. As a founding client, take $1,000 off Standard (pay $200 upfront) or $1,500 off Premium (pay $500 upfront). The retainer's still optional — but if you want one, it's $40/mo for your first six months instead of the standard $100/mo. Once the founding round is full, pricing returns to full price with an optional $100/mo retainer for hosting, edits, and support.</p>
+        <p>I'm opening my first ten client spots at reduced pricing in exchange for being able to show the finished sites as my local portfolio. As a founding client, take $1,000 off Standard (pay $200 upfront) or $1,500 off Showcase (pay $500 upfront). The retainer's still optional — but if you want one, it's $40/mo for your first six months instead of the standard $100/mo. Once the ten spots are filled, pricing returns to full with an optional $100/mo retainer for hosting, edits, and support.</p>
       </div>
     </div>
 
@@ -359,7 +407,7 @@
     <div class="browser-bar">
       <span class="browser-url">🔒 <b id="barUrl">brighthorizoncleaning.com</b></span>
       <div class="browser-actions">
-        <button type="button" class="browser-tag" id="barTag" aria-label="Switch to Premium">STANDARD</button>
+        <button type="button" class="browser-tag" id="barTag" aria-label="Switch to Showcase">STANDARD</button>
         <a class="open-tab-btn" id="openTabBtn" href="#" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
           Open in new tab
@@ -373,17 +421,17 @@
   </section>
 
   <section class="why-premium">
-    <span class="picker-label">03 — Do you actually need Premium?</span>
+    <span class="picker-label">03 — Do you actually need Showcase?</span>
     <h2>Not every business needs it — here's how to tell.</h2>
 
     <div class="upgrade-note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
-      <p>Not sure yet? Start with Standard. Every Standard build can move to Premium later for the price difference — same content, same structure, just the motion and photo treatment layered on top. No rebuild required.</p>
+      <p>Not sure yet? Start with Standard. Every Standard build can move to Showcase later for the price difference — same content, same structure, just the motion and photo treatment layered on top. No rebuild required.</p>
     </div>
 
     <div class="fit-grid">
       <div class="fit-card fit-premium">
-        <p class="fit-label">Who should go Premium</p>
+        <p class="fit-label">Who should go Showcase</p>
         <ul class="fit-list">
           <li>The work itself is the pitch — before/after photos and finished spaces are what sells, and scroll motion makes people actually look at them.</li>
           <li>Higher-ticket, considered purchases, where a polished site signals the same care as the work itself.</li>
@@ -406,8 +454,8 @@
   </section>
 
   <section class="why-premium">
-    <span class="picker-label">04 — Want to keep it up and use my website?</span>
-    <h2>The $100/mo retainer, explained.</h2>
+    <span class="picker-label">04 — Keeping it running afterward</span>
+    <h2>Your website stays my problem — $100/mo, or don't take it at all.</h2>
 
     <div class="upgrade-note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
@@ -454,7 +502,7 @@
       <div class="highlight-card">
         <div class="highlight-icon" data-icon="pin"></div>
         <h3>Completely hands-off</h3>
-        <p>The technical setup — search visibility, structure, all of it — happens on my end. You never have to think about it, it just works.</p>
+        <p>The technical setup — the basics search engines look for, the structure, all of it — happens on my end. You never have to think about it, it just works.</p>
       </div>
       <div class="highlight-card">
         <div class="highlight-icon" data-icon="star"></div>
@@ -490,7 +538,7 @@
       <ol class="timeline-list">
         <li><span class="timeline-num">1</span><span><strong>Tell me about your business</strong> — call, message, or email, whichever's easiest for you. Service area, what you want on the site.</span></li>
         <li><span class="timeline-num">2</span><span><strong>Send a few photos</strong> — your crew, your work, your storefront. Phone photos are fine.</span></li>
-        <li><span class="timeline-num">3</span><span><strong>Live in about two days from our first chat</strong> — you review it once, I make changes, it goes live.</span></li>
+        <li><span class="timeline-num">3</span><span><strong>Live within a few days of our first chat</strong> — you review it once, I make changes, it goes live.</span></li>
       </ol>
     </div>
 
@@ -1017,7 +1065,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${data.business} — ${tier === "premium" ? "Premium" : "Standard"} demo</title>
+<title>${data.business} — ${TIER_LABEL[tier]} demo</title>
 <style>html,body{margin:0;}html{scroll-behavior:smooth;}${buildDemoCSS(data, tier)}</style>
 </head>
 <body>${buildDemoHTML(data, tier)}${buildStandaloneScript(tier)}</body>
@@ -1078,6 +1126,9 @@
   // Controller
   // ============================================================
   const state = { trade: "cleaning", tier: "standard" };
+  // Display names for the tiers. The internal keys stay "standard"/"premium"
+  // everywhere (state, CSS hooks, element ids) — only the visible label changes.
+  const TIER_LABEL = { standard: "Standard", premium: "Showcase" };
   const swatchRow = document.getElementById("swatchRow");
   const demoHost = document.getElementById("demoHost");
   const shadow = demoHost.attachShadow({ mode: "open" });
@@ -1128,8 +1179,8 @@
     cardStandard.setAttribute("aria-pressed", state.tier === "standard" ? "true" : "false");
     cardPremium.setAttribute("aria-pressed", state.tier === "premium" ? "true" : "false");
     barUrl.textContent = data.domain;
-    barTag.textContent = state.tier.toUpperCase();
-    barTag.setAttribute("aria-label", state.tier === "standard" ? "Switch to Premium" : "Switch to Standard");
+    barTag.textContent = TIER_LABEL[state.tier].toUpperCase();
+    barTag.setAttribute("aria-label", state.tier === "standard" ? "Switch to Showcase" : "Switch to Standard");
     previewFrame.style.setProperty("--live-accent", data.accent);
     previewFrame.scrollTop = 0;
 
