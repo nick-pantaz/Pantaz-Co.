@@ -2,6 +2,13 @@
 
 Durable record of major decisions and milestones. Kept in the repo so it survives independently of any one chat session or Artifact.
 
+## Retainer edits capped for everyone; founding counter made static (2026-10-07)
+
+- **Dropped the founding clients' "unlimited small edits forever" signing bonus.** Every retainer client now gets 2 free small edits a month, with extras at $15–45 each. Founding clients keep only their discounted rate: $40/mo for the first 6 months, then $100/mo. Nick's reason: "unlimited forever" at $40/month could lose money on a demanding client. Updated section 04 and both price cards' `.retainer-split` blocks — founding and post-founding now differ only in price, so they were merged into one retainer line (founding / no-retainer). No other dollar figure changed.
+- **Replaced the "0 / 10 spots filled" badge with static text, "Limited to 10 founding clients."** on the catalog's founding banner, and the matching "0 of 10 founding spots taken" line on the About page. Removed the clay pill styling (`.founding-progress` → plain mono `.founding-limit`); no JS referenced it.
+- Docs: README/CLAUDE.md pricing sections updated to match, and the remaining prose references to the "Premium" tier now say Showcase (internal key still `premium`).
+- Follow-up polish from a local browser test: the retainer label now reads "Retainer · $40/mo founding rate, then $100/mo" so it doesn't imply everyone pays $40; each `.retainer-split` heading now sits closer to its own text than to the item above; the founding paragraph on both pages opens "I'm opening a small number of spots…" so it no longer repeats the "Limited to 10" line or mixes "ten"/"10"; more space under the founding banner and between its heading row and paragraph on phones; price ranges standardised on "$15–45" in the docs to match the site.
+
 ## Pre-call copy pass: outcome-first hero, Showcase rename, retainer split (2026-09-18)
 
 Prompted by a critique of the site read from a skeptical tradesperson's point of view, the night before the first round of cold calls. The finding: the design is fine, the *offer* was harder to follow than it needed to be, and the site sold the website as a product rather than the business outcome. Five priority changes were taken; ~24 other suggestions were deliberately deferred rather than redesigning the night before calls.

@@ -4,7 +4,7 @@ Interactive sales tool for **Pantaz Co.**, Nick Pantazopoulos's side business bu
 
 **Live:** https://pantaz.ca (catalog) · https://pantaz.ca/about.html (About)
 
-A prospect picks their trade (six demos: Cleaning, Landscaping, General Contracting, HVAC, Handyman, Car Detailing), compares a Standard build against Premium in a live preview, reads real pricing, and sees which tier fits their business — all from one link, with nothing separate for Nick to send.
+A prospect picks their trade (six demos: Cleaning, Landscaping, General Contracting, HVAC, Handyman, Car Detailing), compares a Standard build against Showcase in a live preview, reads real pricing, and sees which tier fits their business — all from one link, with nothing separate for Nick to send.
 
 ## Structure
 
@@ -13,7 +13,7 @@ Two self-contained files, no build step, no dependencies, no package manager:
 - **`index.html`** — the catalog. Inline `<style>` for the shell, inline `<script>` for a vanilla-JS controller plus a `trades` data object (one entry per demo trade: copy, accent color, services, testimonials). Each picked trade/tier renders into a Shadow DOM host (`#demoHost`), so the demo site's CSS stays fully isolated from the shell around it — same technique a real deployed client site would use. "Open in new tab" builds a standalone blob URL of just the demo, matching what an actual client deploy would look like on its own.
 - **`about.html`** — Nick's About page. Real bio, "how I work" values, honest credentials framing (no fabricated stats), founding pricing recap, contact CTA. Linked from the catalog's top nav (`Catalog` ↔ `About`).
 
-Page section order on the catalog (numbered in the UI): **01** choose a tier → **02** choose a trade → live preview → **03** do you need Premium → **04** the retainer, explained → **05** why this works → **06** who's building this. Tier comes before trade — that was deliberately swapped from the original order.
+Page section order on the catalog (numbered in the UI): **01** choose a tier → **02** choose a trade → live preview → **03** do you actually need Showcase → **04** the retainer, explained → **05** why this works → **06** who's building this. Tier comes before trade — that was deliberately swapped from the original order.
 
 ## Running it locally
 
@@ -48,12 +48,12 @@ Full brand source: [Website Design Brand Development](https://claude.ai/code/art
 ## Pricing & retainer (as reflected live — verify against the site before quoting a client, this has changed several times)
 
 - **Standard** — $1,200 regular / **$200 founding price** (first 10 clients)
-- **Premium** — $2,000 regular / **$500 founding price** (first 10 clients)
-- **Founding client discount**: first 10 clients only, $1,000 off Standard or $1,500 off Premium. No retainer required to get this discount.
-- **Retainer** (optional, either tier): $100/mo — includes hosting, support, and **2 free small edits/month**; extra edits beyond that are $15–$45 each.
-- **Founding clients who take the retainer**: pay $40/mo for their first 6 months (then $100/mo), and get **unlimited small edits forever** as a signing bonus — that perk doesn't expire even after the rate reverts to $100/mo.
+- **Showcase** — $2,000 regular / **$500 founding price** (first 10 clients). Visitor-facing name is Showcase; the internal key in code is still `premium`.
+- **Founding client discount**: first 10 clients only, $1,000 off Standard or $1,500 off Showcase. No retainer required to get this discount.
+- **Retainer** (optional, either tier): $100/mo — includes hosting, support, and **2 free small edits/month**; extra edits beyond that are $15–45 each. Same edit allowance for every retainer client, founding or not.
+- **Founding clients who take the retainer**: pay $40/mo for their first 6 months, then $100/mo. Same 2 free edits/month and $15–45 extras as everyone else — only the price differs.
 - **Skipping the retainer entirely**: $45 for a small edit, $150 for a large one, billed as needed. **Hosting is not included without the retainer** — the client is responsible for their own hosting arrangement (Nick will point them in the right direction, but it's not bundled).
-- A "0 / 10 spots filled" progress badge on the founding banner is real and manually updated — it is not a placeholder, keep it honest as clients actually sign on.
+- The founding banner (and the About page's founding section) now reads a static "Limited to 10 founding clients." — the old hand-updated spots-filled counter was removed, so there's nothing to keep in sync as clients sign on.
 - A referral program was discussed and drafted once, then explicitly removed — the terms weren't finalized. Don't re-add one unless asked; if asked, it's a new decision, not a restore.
 
 ## Full project context

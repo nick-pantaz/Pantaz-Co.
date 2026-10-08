@@ -4,7 +4,7 @@ Context for Claude Code (or any AI agent) working in this repo. Read this before
 
 ## What this is
 
-The sales catalog + About page for **Pantaz Co.**, Nick Pantazopoulos's side business building websites for local trades in Southwestern Ontario, run alongside a full-time engineering degree at Western University. Pick a trade, compare Standard vs. Premium, see real pricing. Live at **pantaz.ca** and **pantaz.ca/about.html**.
+The sales catalog + About page for **Pantaz Co.**, Nick Pantazopoulos's side business building websites for local trades in Southwestern Ontario, run alongside a full-time engineering degree at Western University. Pick a trade, compare Standard vs. Showcase, see real pricing. Live at **pantaz.ca** and **pantaz.ca/about.html**.
 
 ## Why this file exists
 
@@ -18,7 +18,7 @@ Two self-contained files, no build step, no package.json, no dependencies:
 - `index.html` — the catalog. Inline `<style>` for the shell, inline `<script>` for logic and the `trades` data object (six entries: Cleaning, Landscaping, General Contracting, HVAC, Handyman, Car Detailing). Each demo trade renders into a Shadow DOM host so its CSS never leaks into (or is affected by) the Pantaz Co. shell around it — treat that isolation as load-bearing, not incidental.
 - `about.html` — real bio content, not a template. Shares the brand shell CSS pattern but is its own file.
 
-Section order on the catalog is intentional and numbered in the UI (01 tier → 02 trade → preview → 03 premium-or-not → 04 retainer explainer → 05 why-this-works → 06 who's-building-this) — tier before trade was a deliberate swap from the original order. Don't reorder without being asked.
+Section order on the catalog is intentional and numbered in the UI (01 tier → 02 trade → preview → 03 Showcase-or-not → 04 retainer explainer → 05 why-this-works → 06 who's-building-this) — tier before trade was a deliberate swap from the original order. Don't reorder without being asked.
 
 **Icon sizing gotcha:** the shared `svg(name)` helper outputs a bare `<svg viewBox="0 0 24 24">` with no `width`/`height` — every icon usage needs its own CSS rule to size it (e.g. `.service-icon svg { width: 20px; height: 20px; }`), or the browser falls back to its default ~300×150px replaced-element size and it renders massive. This has bitten two icons already (`.phone-pill svg`, `.mobile-call-bar svg`). When adding any new `${svg(...)}` usage, add a matching sized selector in the same commit.
 
@@ -36,12 +36,13 @@ Full brand source: https://claude.ai/code/artifact/5050bcb2-b0df-4327-a186-32d78
 
 ## Business rules encoded in the copy — treat as data, verify against the live site before changing (this has been revised several times already)
 
-- Standard $1,200 / Premium $2,000 regular price, one-time build.
-- **Founding discount** (first 10 clients, not five): $1,000 off Standard ($200 upfront) or $1,500 off Premium ($500 upfront). No retainer required to get this discount. A "0 / 10 spots filled" badge on the founding banner is real and hand-updated as clients sign on — never fabricate a higher number.
-- **Retainer** (optional, either tier, either founding or not): $100/mo — hosting, support, 2 free small edits/month included; extra edits beyond that are $15–$45 each.
-- **Founding clients who also take the retainer**: $40/mo for their first 6 months (then reverts to $100/mo), *and* get unlimited small edits forever as a signing bonus — the unlimited part doesn't expire when the price reverts.
+- Tier names: the higher tier is **Showcase** in all visitor-facing copy; its internal key stays `premium` (`tier === "premium"`, `isPremium`, `cardPremium`, `.fit-premium`, `.why-premium`). A `TIER_LABEL` map turns the key into the display name — don't rename the keys.
+- Standard $1,200 / Showcase $2,000 regular price, one-time build.
+- **Founding discount** (first 10 clients, not five): $1,000 off Standard ($200 upfront) or $1,500 off Showcase ($500 upfront). No retainer required to get this discount. The founding banner (and the About page's founding section) now say a static "Limited to 10 founding clients." — there is no live spots-filled counter anymore, so nothing to hand-update as clients sign on.
+- **Retainer** (optional, either tier, either founding or not): $100/mo — hosting, support, 2 free small edits/month included; extra edits beyond that are $15–45 each. This edit allowance is the same for every retainer client, founding or not.
+- **Founding clients who also take the retainer**: $40/mo for their first 6 months, then $100/mo. The only founding difference is the price — same 2 free edits/month and $15–45 extras. (An earlier "unlimited small edits forever" signing bonus was dropped on 2026-10-07; don't reintroduce it.)
 - **No retainer at all**: $45 for a small edit, $150 for a large one, billed per request. Hosting is NOT included without the retainer — that's the client's own responsibility (Nick points them in the right direction but doesn't bundle it). This is a real, deliberate distinction — don't blend the "skip retainer" rate with the "retainer extra-edit" rate; they're different numbers for different situations.
-- Any Standard build can move to Premium later for the price difference, same content/structure.
+- Any Standard build can move to Showcase later for the price difference, same content/structure.
 - No referral program exists currently — one was drafted, then explicitly pulled because terms weren't finalized. If asked to add one, treat it as a fresh decision (ask for the actual terms), not a restore of something removed.
 
 **If a request implies changing any of the above, treat it as a real business decision worth a quick confirmation rather than a copy edit** — this project's pricing/retainer terms have been revised multiple times in-session, usually because an earlier version turned out to be unclear or inconsistent once written out. Reread the current live copy before assuming you know the terms; this file can lag the site by a commit or two.

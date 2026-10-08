@@ -183,22 +183,20 @@
     font-family: var(--mono); font-size: 11px; letter-spacing: .09em; text-transform: uppercase;
     color: var(--paper-faint); margin: 0 0 9px;
   }
-  .retainer-split dl { margin: 0; display: flex; flex-direction: column; gap: 9px; }
+  .retainer-split dl { margin: 0; display: flex; flex-direction: column; gap: 0; }
+  .retainer-split dd + dt { margin-top: 12px; }
   .retainer-split dt { font-size: 13px; font-weight: 700; color: var(--paper); }
   .retainer-split dd { margin: 3px 0 0; font-size: 12.5px; color: var(--paper-dim); line-height: 1.45; }
 
   .founding-banner {
     border: 1px dashed var(--safety); background: rgba(194,84,42,.08); border-radius: var(--radius);
-    padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; margin-bottom: 6px;
+    padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; margin-bottom: 28px;
   }
   .founding-banner svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--safety); margin-top: 2px; }
-  .founding-banner .founding-head-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 4px; }
+  .founding-banner .founding-head-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 8px; }
   .founding-banner h3 { font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--paper); margin: 0; }
   .founding-banner p { font-size: 14px; color: var(--paper-dim); }
-  .founding-progress {
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: .03em; color: var(--safety);
-    border: 1px solid var(--safety); background: rgba(194,84,42,.08); border-radius: 999px; padding: 3px 10px;
-  }
+  .founding-limit { font-family: var(--mono); font-size: 11.5px; letter-spacing: .03em; color: var(--paper-faint); }
 
   /* ---- why premium ---- */
   .why-premium { padding: 44px 0 10px; border-top: 1px solid var(--line-soft); margin-top: 6px; }
@@ -354,10 +352,8 @@
         <div class="retainer-split">
           <p class="rs-head">Upkeep — optional either way</p>
           <dl>
-            <dt>Founding client · $40/mo</dt>
-            <dd>Your first 6 months, then $100/mo. Hosting, support, and unlimited small edits — forever, even after the rate moves up.</dd>
-            <dt>After the founding round · $100/mo</dt>
-            <dd>Hosting, support, and 2 small edits a month. Extra edits $15–$45 each.</dd>
+            <dt>Retainer · $40/mo founding rate, then $100/mo</dt>
+            <dd>$40/mo is the founding rate for your first 6 months. Hosting, support, and 2 free small edits a month, with extras at $15–45 each.</dd>
             <dt>No retainer</dt>
             <dd>$45 a small edit, $150 a large one, only when you want one. Hosting becomes yours to arrange — I'll point you the right way.</dd>
           </dl>
@@ -376,10 +372,8 @@
         <div class="retainer-split">
           <p class="rs-head">Upkeep — optional either way</p>
           <dl>
-            <dt>Founding client · $40/mo</dt>
-            <dd>Your first 6 months, then $100/mo. Hosting, support, and unlimited small edits — forever, even after the rate moves up.</dd>
-            <dt>After the founding round · $100/mo</dt>
-            <dd>Hosting, support, and 2 small edits a month. Extra edits $15–$45 each.</dd>
+            <dt>Retainer · $40/mo founding rate, then $100/mo</dt>
+            <dd>$40/mo is the founding rate for your first 6 months. Hosting, support, and 2 free small edits a month, with extras at $15–45 each.</dd>
             <dt>No retainer</dt>
             <dd>$45 a small edit, $150 a large one, only when you want one. Hosting becomes yours to arrange — I'll point you the right way.</dd>
           </dl>
@@ -392,10 +386,9 @@
       <div>
         <div class="founding-head-row">
           <h3>Founding Client Program</h3>
-          <!-- Update this count as founding clients sign on -->
-          <span class="founding-progress">0 / 10 spots filled</span>
+          <span class="founding-limit">Limited to 10 founding clients.</span>
         </div>
-        <p>I'm opening my first ten client spots at reduced pricing in exchange for being able to show the finished sites as my local portfolio. As a founding client, take $1,000 off Standard (pay $200 upfront) or $1,500 off Showcase (pay $500 upfront). The retainer's still optional — but if you want one, it's $40/mo for your first six months instead of the standard $100/mo. Once the ten spots are filled, pricing returns to full with an optional $100/mo retainer for hosting, edits, and support.</p>
+        <p>I'm opening a small number of spots at reduced pricing in exchange for being able to show the finished sites as my local portfolio. As a founding client, take $1,000 off Standard (pay $200 upfront) or $1,500 off Showcase (pay $500 upfront). The retainer's still optional — but if you want one, it's $40/mo for your first six months instead of the standard $100/mo. Once the founding spots are filled, pricing returns to full with an optional $100/mo retainer for hosting, edits, and support.</p>
       </div>
     </div>
 
@@ -467,7 +460,7 @@
         <p class="fit-label">If you want the retainer</p>
         <ul class="fit-list">
           <li>Hosting's on me — nothing separate to set up or pay for.</li>
-          <li>Unlimited small edits (hours, pricing, new photos, a new service added), forever — a signing bonus for being one of the first 10. Keeps going even after your rate moves to $100/mo.</li>
+          <li>2 free small edits a month (hours, pricing, new photos, a new service), with extras at $15–45 each.</li>
           <li>Text or call me directly when something needs changing.</li>
           <li>$40/mo for your first 6 months as a founding client, then $100/mo — no long-term contract.</li>
         </ul>
