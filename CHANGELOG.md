@@ -2,6 +2,10 @@
 
 Durable record of major decisions and milestones. Kept in the repo so it survives independently of any one chat session or Artifact.
 
+## Favicon (2026-10-30)
+
+- **Added a favicon** — the site had none, so tabs showed the browser's blank-page icon and every visit logged a `/favicon.ico` 404. The icon is the stepped-bar mark (same geometry as `.brand-mark`) in navy on a paper tile, so it stays visible on dark browser tabs. Three files at the repo root: `favicon.svg` (modern browsers), `favicon.ico` (16/32/48, older browsers and anything that requests `/favicon.ico` directly), and `apple-touch-icon.png` (180px, iPhone home-screen saves). Linked from the `<head>` of both pages. To change the design, edit `favicon.svg` and regenerate the other two to match.
+
 ## Retainer edits capped for everyone; founding counter made static (2026-10-07)
 
 - **Dropped the founding clients' "unlimited small edits forever" signing bonus.** Every retainer client now gets 2 free small edits a month, with extras at $15–45 each. Founding clients keep only their discounted rate: $40/mo for the first 6 months, then $100/mo. Nick's reason: "unlimited forever" at $40/month could lose money on a demanding client. Updated section 04 and both price cards' `.retainer-split` blocks — founding and post-founding now differ only in price, so they were merged into one retainer line (founding / no-retainer). No other dollar figure changed.
