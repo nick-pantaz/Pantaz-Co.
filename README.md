@@ -68,7 +68,7 @@ See also `CLAUDE.md` (context for AI coding agents working in this repo) and `CH
 
 ## Known open items
 
-- **`trades-site-template`** (separate repo, used to build each real client's actual site) was lost when its drive became inaccessible, and — unlike this catalog — was never deployed publicly, so it can't be reconstructed from anything live. Status as of last check: possibly still recoverable from Nick's Calgary PC, which was powered off; ask Nick whether he's gotten it back before assuming it's gone for good.
+- **`trades-site-template`** (used to build each real client's actual site) was lost in the drive failure, then **rebuilt on 2026-10-08** from this catalog's demos. It's now in the private GitHub repo `nick-pantaz/trades-site-template` (local copy `C:\Users\storm\code\trades-site-template`). Demo sites for real leads built from it are in `C:\Users\storm\code\pantaz-demos` (private, not in git) and live at `demo.pantaz.ca/<business>/` (Netlify project `pantaz-demos`, noindex, deployed with that folder's `build.py`; 15 credits per deploy). That folder's `HANDOFF.md` maps the whole setup.
 - Job photos on the demo trades are still placeholder gray boxes (stock photography is an accepted permanent fix, not just a stopgap).
 - Payment collection (Stripe vs. invoicing) isn't implemented anywhere on the site — Nick plans to sort this out once he has his first real client, not before.
 - Netlify Pro / Claude Pro upgrades are planned once client #1 signs, not before — don't assume either is active.
