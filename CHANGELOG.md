@@ -2,6 +2,11 @@
 
 Durable record of major decisions and milestones. Kept in the repo so it survives independently of any one chat session or Artifact.
 
+## Founding retainer raised to $60/mo (2026-11-10)
+
+- The founding-client retainer is now **$60/mo for the first 6 months**, then $100/mo (was $40/mo). Changed on the catalog's price cards, founding-offer section and FAQ list, and in README/CLAUDE.md, so the site matches the Stripe checkout and the outreach emails.
+- Demo sites on demo.pantaz.ca now carry a "Claim this site" bar linking to Stripe payment links: $200 for Standard demos, $500 for Showcase.
+
 ## Lead demos live at demo.pantaz.ca (2026-11-05)
 
 - **16 demo sites for real leads are live** at `demo.pantaz.ca/<business>/`, built from `trades-site-template` with demo mode on. Each got a polish pass and at least one design element unique to that business. The source stays in `C:\Users\storm\code\pantaz-demos`, which is deliberately not in git (real business details and private send-notes).

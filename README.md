@@ -51,7 +51,7 @@ Full brand source: [Website Design Brand Development](https://claude.ai/code/art
 - **Showcase** — $2,000 regular / **$500 founding price** (first 10 clients). Visitor-facing name is Showcase; the internal key in code is still `premium`.
 - **Founding client discount**: first 10 clients only, $1,000 off Standard or $1,500 off Showcase. No retainer required to get this discount.
 - **Retainer** (optional, either tier): $100/mo — includes hosting, support, and **2 free small edits/month**; extra edits beyond that are $15–45 each. Same edit allowance for every retainer client, founding or not.
-- **Founding clients who take the retainer**: pay $40/mo for their first 6 months, then $100/mo. Same 2 free edits/month and $15–45 extras as everyone else — only the price differs.
+- **Founding clients who take the retainer**: pay $60/mo for their first 6 months, then $100/mo. Same 2 free edits/month and $15–45 extras as everyone else — only the price differs.
 - **Skipping the retainer entirely**: $45 for a small edit, $150 for a large one, billed as needed. **Hosting is not included without the retainer** — the client is responsible for their own hosting arrangement (Nick will point them in the right direction, but it's not bundled).
 - The founding banner (and the About page's founding section) now reads a static "Limited to 10 founding clients." — the old hand-updated spots-filled counter was removed, so there's nothing to keep in sync as clients sign on.
 - A referral program was discussed and drafted once, then explicitly removed — the terms weren't finalized. Don't re-add one unless asked; if asked, it's a new decision, not a restore.
