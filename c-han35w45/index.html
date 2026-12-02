@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Call Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<!-- Private, unlisted page. Never link to it from the public site. -->
+<meta name="robots" content="noindex, nofollow" />
+<meta name="referrer" content="no-referrer" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Calls" />
+<meta name="theme-color" content="#2A487C" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+/* Layout: one narrow column — stats, two big log buttons, recent calls. */
+:root {
+  --bg: #F5F7FA; --surface: #FFFFFF; --fg: #18253D; --muted: #5E6B80;
+  --line: #DCE2EB; --navy: #2A487C; --navy-fg: #FFFFFF; --clay: #C2542A; --clay-fg: #FFFFFF;
+  --good: #2E7D4F; --bad: #9A5A3C;
+  --sans: "Source Sans 3", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0F1522; --surface: #18213A; --fg: #E6EBF3; --muted: #9AA6BA;
+  --line: #2A3552; --navy: #7C9BD4; --navy-fg: #0F1522; --clay: #E0784F; --clay-fg: #1A0F0A;
+  --good: #6CC795; --bad: #D99A7B; color-scheme: dark; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; }
+.wrap { max-width: 520px; margin: 0 auto;
+  padding-top: calc(20px + env(safe-area-inset-top, 0px)); padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 20px; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+h1 { font-size: 20px; margin: 0; font-weight: 700; }
+.label { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.seg button { font: 500 12px var(--mono); background: transparent; color: var(--muted); border: 0; padding: 6px 12px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--navy); color: var(--navy-fg); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.stat { background: var(--surface); padding: 14px 10px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.stat b { font: 600 28px var(--sans); font-variant-numeric: tabular-nums; line-height: 1; }
+.stat.rate b { color: var(--navy); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.log { font: 700 20px var(--sans); border-radius: 10px; padding: 28px 12px; cursor: pointer; border: 1px solid; touch-action: manipulation; }
+.log small { display: block; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; margin-top: 6px; opacity: .8; }
+.log.yes { background: var(--clay); color: var(--clay-fg); border-color: var(--clay); }
+.log.no { background: var(--surface); color: var(--fg); border-color: var(--line); }
+.log:active { transform: scale(.98); }
+.log:disabled { opacity: .5; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.status { font: 500 12px var(--mono); color: var(--muted); min-height: 1.2em; text-align: center; }
+.status button { font: inherit; color: var(--navy); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 0 0 0 6px; }
+.recent { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.recent h2 { margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+ul { list-style: none; margin: 0; padding: 0; }
+li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+li:last-child { border-bottom: 0; }
+.pill { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 3px 8px; border-radius: 10px; border: 1px solid currentColor; }
+.pill.y { color: var(--good); } .pill.n { color: var(--bad); }
+.when { flex: 1; font: 500 13px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.del { background: none; border: 0; color: var(--muted); font: 500 12px var(--mono); cursor: pointer; padding: 4px; }
+.del.armed { color: var(--clay); }
+.empty { padding: 18px 14px; color: var(--muted); }
+.gate { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.gate p { margin: 0; color: var(--muted); }
+.gate input { font: 500 16px var(--mono); padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); width: 100%; }
+.gate button { font: 700 16px var(--sans); padding: 12px; border-radius: 10px; border: 1px solid var(--navy); background: var(--navy); color: var(--navy-fg); cursor: pointer; }
+.gate .err { color: var(--clay); font: 500 12px var(--mono); min-height: 1.2em; }
+.lock { background: none; border: 0; color: var(--muted); font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; cursor: pointer; align-self: center; padding: 6px; }
+@media (max-width: 380px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .log:active { transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Call Tracker</h1>
+    <div class="seg" role="group" aria-label="Range" id="range">
+      <button id="r-today" aria-pressed="true">Today</button>
+      <button id="r-week" aria-pressed="false">7 days</button>
+      <button id="r-all" aria-pressed="false">All</button>
+    </div>
+  </header>
+
+  <form class="gate" id="gate" hidden>
+    <label class="label" for="pass">Passcode</label>
+    <p>Enter your passcode once. This device will remember it.</p>
+    <input id="pass" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required />
+    <button type="submit">Unlock</button>
+    <div class="err" id="gate-err" role="alert"></div>
+  </form>
+
+  <div id="app" hidden>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <section class="stats" aria-label="Totals">
+        <div class="stat"><span class="label">Calls</span><b id="s-calls">0</b></div>
+        <div class="stat"><span class="label">Booked</span><b id="s-yes">0</b></div>
+        <div class="stat"><span class="label">No booking</span><b id="s-no">0</b></div>
+        <div class="stat rate"><span class="label">Book rate</span><b id="s-rate">–</b></div>
+      </section>
+
+      <section class="actions" aria-label="Log a call">
+        <button class="log yes" id="btn-yes">Booked<small>log call</small></button>
+        <button class="log no" id="btn-no">No booking<small>log call</small></button>
+      </section>
+      <div class="status" id="status" role="status"></div>
+
+      <section class="recent">
+        <h2 class="label">Recent calls</h2>
+        <ul id="list"></ul>
+      </section>
+      <button class="lock" id="lock">Lock this device</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const KEY = "pantaz-calls-passcode";
+  const store = {
+    get() { try { return localStorage.getItem(KEY) || ""; } catch { return ""; } },
+    set(v) { try { localStorage.setItem(KEY, v); } catch {} },
+    clear() { try { localStorage.removeItem(KEY); } catch {} },
+  };
+  let pass = store.get();
+  let calls = [];   // [{id, booked, at}], newest first
+  let range = "today";
+  let armed = null;
+
+  async function api(method, { body, id } = {}) {
+    const url = "/api/calls" + (id ? "?id=" + encodeURIComponent(id) : "");
+    const res = await fetch(url, {
+      method, cache: "no-store",
+      headers: { "x-passcode": pass, ...(body ? { "content-type": "application/json" } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    if (res.status === 401) { const e = new Error("locked"); e.locked = true; throw e; }
+    if (!res.ok) throw new Error("http " + res.status);
+    return res.json();
+  }
+
+  const startOf = r => {
+    if (r === "all") return 0;
+    const d = new Date(); d.setHours(0, 0, 0, 0);
+    if (r === "week") d.setDate(d.getDate() - 6);
+    return d.getTime();
+  };
+  const fmt = ms => {
+    const d = new Date(ms), today = new Date();
+    const t = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    return d.toDateString() === today.toDateString() ? t : d.toLocaleDateString([], { month: "short", day: "numeric" }) + " · " + t;
+  };
+
+  function setStatus(text, undoId) {
+    const s = $("status"); s.replaceChildren(document.createTextNode(text));
+    if (undoId) {
+      const u = document.createElement("button"); u.textContent = "Undo";
+      u.onclick = () => remove(undoId, "Removed.");
+      s.append(u);
+    }
+  }
+
+  function render() {
+    const from = startOf(range);
+    const inRange = calls.filter(c => c.at >= from);
+    const yes = inRange.filter(c => c.booked).length;
+    $("s-calls").textContent = inRange.length;
+    $("s-yes").textContent = yes;
+    $("s-no").textContent = inRange.length - yes;
+    $("s-rate").textContent = inRange.length ? Math.round(yes / inRange.length * 100) + "%" : "–";
+
+    const list = $("list");
+    list.replaceChildren();
+    if (!calls.length) {
+      const li = document.createElement("li"); li.className = "empty";
+      li.textContent = "No calls logged yet. Tap a button above after each call.";
+      list.append(li); return;
+    }
+    for (const c of calls.slice(0, 30)) {
+      const li = document.createElement("li");
+      const p = document.createElement("span"); p.className = "pill " + (c.booked ? "y" : "n");
+      p.textContent = c.booked ? "Booked" : "No booking";
+      const w = document.createElement("span"); w.className = "when"; w.textContent = fmt(c.at);
+      const del = document.createElement("button");
+      del.className = "del" + (armed === c.id ? " armed" : "");
+      del.textContent = armed === c.id ? "Confirm delete" : "Delete";
+      del.setAttribute("aria-label", "Delete call from " + fmt(c.at));
+      del.onclick = () => {
+        if (armed !== c.id) { armed = c.id; render(); return; }
+        armed = null; remove(c.id, "Deleted.");
+      };
+      li.append(p, w, del); list.append(li);
+    }
+  }
+
+  function showGate(msg) {
+    $("app").hidden = true; $("range").hidden = true; $("gate").hidden = false;
+    $("gate-err").textContent = msg || ""; $("pass").focus();
+  }
+  function showApp() { $("gate").hidden = true; $("app").hidden = false; $("range").hidden = false; }
+
+  function handle(e, fallback) {
+    if (e.locked) { store.clear(); pass = ""; showGate("That passcode didn't work. Try again."); }
+    else setStatus(fallback);
+  }
+
+  async function load() {
+    try { calls = await api("GET"); showApp(); render(); }
+    catch (e) { if (e.locked) handle(e); else { showApp(); render(); setStatus("Can't reach saved calls. Check your connection."); } }
+  }
+
+  async function log(booked) {
+    const yesBtn = $("btn-yes"), noBtn = $("btn-no");
+    yesBtn.disabled = noBtn.disabled = true;
+    try {
+      const call = await api("POST", { body: { booked } });
+      calls.unshift(call); render();
+      setStatus((booked ? "Booked" : "No booking") + " logged.", call.id);
+    } catch (e) { handle(e, "Couldn't save that call. Tap again."); }
+    finally { yesBtn.disabled = noBtn.disabled = false; }
+  }
+
+  async function remove(id, msg) {
+    try { await api("DELETE", { id }); calls = calls.filter(c => c.id !== id); render(); setStatus(msg); }
+    catch (e) { handle(e, "Couldn't delete. Try again."); }
+  }
+
+  for (const r of ["today", "week", "all"]) {
+    $("r-" + r).onclick = () => {
+      range = r;
+      for (const k of ["today", "week", "all"]) $("r-" + k).setAttribute("aria-pressed", String(k === r));
+      render();
+    };
+  }
+  $("btn-yes").onclick = () => log(true);
+  $("btn-no").onclick = () => log(false);
+  $("lock").onclick = () => { store.clear(); pass = ""; calls = []; showGate(""); };
+  $("gate").addEventListener("submit", async e => {
+    e.preventDefault();
+    pass = $("pass").value.trim();
+    $("gate-err").textContent = "Checking…";
+    try { calls = await api("GET"); store.set(pass); $("pass").value = ""; showApp(); render(); setStatus(""); }
+    catch (err) { if (err.locked) $("gate-err").textContent = "That passcode didn't work. Try again."; else $("gate-err").textContent = "Can't reach the server. Check your connection."; }
+  });
+  // Pick up calls logged on the other device when you come back to this one.
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && pass) load(); });
+
+  if (pass) load(); else showGate("");
+})();
+</script>
+</body>
+</html>

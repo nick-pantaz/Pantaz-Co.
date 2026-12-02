@@ -1,0 +1,9 @@
+{
+  "name": "pantaz-catalog",
+  "private": true,
+  "description": "Only exists so Netlify installs the dependency for netlify/functions/calls.mjs. The site itself has no build step.",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "11.1.9"
+  }
+}

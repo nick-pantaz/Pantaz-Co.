@@ -8,4 +8,12 @@
   # When Netlify has no previous git build (e.g. the live deploy came from
   # Netlify Drop), CACHED_COMMIT_REF equals COMMIT_REF, so the diff is empty
   # and every build was cancelled. The first test makes that case build.
-  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- '*.html'"
+  # netlify/ and package.json count too: the call tracker's API function lives there.
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- '*.html' netlify/ package.json"
+
+# Private call tracker (unlisted page + its API). Keep it out of search engines.
+[[headers]]
+  for = "/c-han35w45/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"

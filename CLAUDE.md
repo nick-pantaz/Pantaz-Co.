@@ -47,6 +47,10 @@ Full brand source: https://claude.ai/code/artifact/5050bcb2-b0df-4327-a186-32d78
 
 **If a request implies changing any of the above, treat it as a real business decision worth a quick confirmation rather than a copy edit** — this project's pricing/retainer terms have been revised multiple times in-session, usually because an earlier version turned out to be unclear or inconsistent once written out. Reread the current live copy before assuming you know the terms; this file can lag the site by a commit or two.
 
+## Private call tracker
+
+`c-han35w45/index.html` is Nick's private cold-call tracker (tap Booked / No booking per call). It's **unlisted**: never link to it from `index.html` or `about.html`, never add it to a sitemap or robots.txt, and keep its `noindex` headers. Its API is `netlify/functions/calls.mjs` (path `/api/calls`), storing calls in Netlify Blobs (store `call-tracker`, key `calls`). Every request needs the passcode from the `CALLS_PASSCODE` env var, set in the Netlify UI for `pantaz-catalog` and never committed. `package.json` exists only so Netlify installs `@netlify/blobs` for that function. The site itself still has no build step.
+
 ## Deployment
 
 GitHub `main` → Netlify (`pantaz-catalog` project, linked for continuous deployment) → pantaz.ca. No build command; publish directory is repo root.

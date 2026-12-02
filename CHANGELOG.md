@@ -2,6 +2,12 @@
 
 Durable record of major decisions and milestones. Kept in the repo so it survives independently of any one chat session or Artifact.
 
+
+## Call tracker (2026-12)
+
+- **Added a private call tracker** at an unlisted path (`/c-han35w45/`). It has a passcode lock, is hidden from search engines, and syncs between phone and laptop through a Netlify Function and Netlify Blobs. It replaces a claude.ai artifact version that couldn't be added to a phone home screen.
+- `netlify.toml`'s ignore rule now also counts changes under `netlify/` and to `package.json`, so function changes deploy.
+
 ## Founding retainer raised to $60/mo (2026-11-10)
 
 - The founding-client retainer is now **$60/mo for the first 6 months**, then $100/mo (was $40/mo). Changed on the catalog's price cards, founding-offer section and FAQ list, and in README/CLAUDE.md, so the site matches the Stripe checkout and the outreach emails.
