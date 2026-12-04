@@ -22,6 +22,15 @@ Section order on the catalog is intentional and numbered in the UI (01 tier → 
 
 **Icon sizing gotcha:** the shared `svg(name)` helper outputs a bare `<svg viewBox="0 0 24 24">` with no `width`/`height` — every icon usage needs its own CSS rule to size it (e.g. `.service-icon svg { width: 20px; height: 20px; }`), or the browser falls back to its default ~300×150px replaced-element size and it renders massive. This has bitten two icons already (`.phone-pill svg`, `.mobile-call-bar svg`). When adding any new `${svg(...)}` usage, add a matching sized selector in the same commit.
 
+## Caller portal (`/portal`)
+
+A private, invite-only, mobile-first app for callers, built from `caller-portal-plan.md`. Phase 1 is done: sign-in, Today queue, lead card, outcome sheet, call history, inviting callers and assigning leads. It follows the same no-build style as the rest of the site:
+- `portal/index.html`, `portal/app.js`, `portal/style.css`, `portal/config.js`: plain JS with hash routes (`#/today`, `#/lead/<id>`, `#/admin/leads`, `#/admin/callers`). supabase-js is loaded from jsDelivr, pinned with an SRI hash.
+- `netlify/functions/invite-caller.mjs` serves `/api/invite-caller`. No npm deps. It needs the Netlify env vars `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. **Secret keys go only in Netlify env vars, never in `portal/`.**
+- Database: Supabase project **pantaz-portal** (`qlmgrelymsvsxeomuudi`). Schema, RLS and `log_call()` are in `supabase/migrations/`, applied in order. Every outcome goes through `log_call()` so a lead is never half-updated. Callers can't write `call_logs`, `sales` or `dnc_numbers` directly.
+- **Never commit lead data.** The publish directory is the repo root, so anything committed can be downloaded from pantaz.ca. Real leads live only in the database. `netlify.toml` also 404s `/netlify/*` and `/supabase/*`.
+- The portal's plan prices (Founding $100+$60, Standard $500+$125, Growth $900+$199) were seeded from the plan at Nick's request and **don't match the catalog pricing below**. They can be edited in the `plans` table.
+
 ## Brand system — do not deviate without being asked
 
 - Navy `#2A487C` carries brand identity. Clay `#C2542A` is spent on exactly **one** ask per screen (a button, a phone number, "book now") — never more than one accent element visible at a time.

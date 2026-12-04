@@ -1,11 +1,43 @@
 [build]
   publish = "/"
-  # Skip a deploy (and its credit cost) unless a page itself changed —
-  # docs-only commits (README, CLAUDE.md, CHANGELOG, this file) shouldn't
-  # trigger a rebuild of an already-live, unchanged site.
-  # git diff --quiet exits 1 (build proceeds) if any *.html file differs
+  # Skip a deploy (and its credit cost) unless something served changed —
+  # docs-only commits (README, CLAUDE.md, CHANGELOG, supabase/ migrations)
+  # shouldn't trigger a rebuild of an already-live, unchanged site.
+  # git diff --quiet exits 1 (build proceeds) if any listed path differs
   # between the last deployed commit and this one, 0 (skipped) if not.
+  # The caller portal (portal/), its Netlify Functions (netlify/), robots.txt
+  # and this file count as served: they change what the site does.
   # When Netlify has no previous git build (e.g. the live deploy came from
   # Netlify Drop), CACHED_COMMIT_REF equals COMMIT_REF, so the diff is empty
   # and every build was cancelled. The first test makes that case build.
-  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- '*.html'"
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- '*.html' 'portal/' 'netlify/' 'netlify.toml' 'robots.txt'"
+
+[functions]
+  directory = "netlify/functions"
+
+# The caller portal is private: never indexed, never cached stale.
+[[headers]]
+  for = "/portal/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
+    Referrer-Policy = "same-origin"
+    X-Frame-Options = "DENY"
+
+# Source folders that sit in the publish directory but aren't pages.
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/supabase/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/portal/login"
+  to = "/portal/#/login"
+  status = 301
