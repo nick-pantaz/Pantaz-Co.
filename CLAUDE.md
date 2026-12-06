@@ -51,6 +51,10 @@ Full brand source: https://claude.ai/code/artifact/5050bcb2-b0df-4327-a186-32d78
 
 `c-han35w45/index.html` is Nick's private cold-call tracker (tap Booked / No booking per call). It's **unlisted**: never link to it from `index.html` or `about.html`, never add it to a sitemap or robots.txt, and keep its `noindex` headers. Its API is `netlify/functions/calls.mjs` (path `/api/calls`), storing calls in Netlify Blobs (store `call-tracker`, key `calls`). Every request needs the passcode from the `CALLS_PASSCODE` env var, set in the Netlify UI for `pantaz-catalog` and never committed. `package.json` exists only so Netlify installs `@netlify/blobs` for that function. The site itself still has no build step.
 
+## Analytics
+
+Both pages load Umami Cloud (cookieless) from a `<script>` just before `</head>`. The same Umami website ID is also on Gary's vanrooyscrap.ca, because the free plan allows one website; the dashboard is split with a hostname filter. Keep `data-domains` in step on both sites if a domain is added. Never add the script to `c-han35w45/`. Any new page should carry the same tag.
+
 ## Deployment
 
 GitHub `main` → Netlify (`pantaz-catalog` project, linked for continuous deployment) → pantaz.ca. No build command; publish directory is repo root.

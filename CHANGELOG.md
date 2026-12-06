@@ -3,6 +3,13 @@
 Durable record of major decisions and milestones. Kept in the repo so it survives independently of any one chat session or Artifact.
 
 
+## Umami analytics on pantaz.ca and vanrooyscrap.ca (2026-12-06)
+
+- **Added Umami Cloud analytics** to the `<head>` of `index.html` and `about.html`. Umami is cookieless, so no cookie banner is needed for it. The free Hobby plan allows one website, so pantaz.ca and Gary's vanrooyscrap.ca share one Umami website (ID `63d07338-…`). Use Filter → Hostname in the Umami dashboard to see one site at a time.
+- `data-domains` limits counting to pantaz.ca and vanrooyscrap.ca (with and without www), so Netlify previews and localhost don't count.
+- Left off the private call tracker (`/c-han35w45/`) and off the demos on demo.pantaz.ca for now.
+- Don't send Gary a share link to this Umami website: it would show pantaz.ca's stats too. Separate per-client dashboards need Umami Pro.
+
 ## Call tracker (2026-12)
 
 - **Added a private call tracker** at an unlisted path (`/c-han35w45/`). It has a passcode lock, is hidden from search engines, and syncs between phone and laptop through a Netlify Function and Netlify Blobs. It replaces a claude.ai artifact version that couldn't be added to a phone home screen.
