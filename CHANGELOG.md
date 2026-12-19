@@ -3,6 +3,19 @@
 Durable record of major decisions and milestones. Kept in the repo so it survives independently of any one chat session or Artifact.
 
 
+## One-plan pricing on pantaz.ca, following the site audit (2026-12-19)
+
+Followed `claude/pantaz-site-audit.md` (in the claude.ai project) and Nick's decisions from the same day.
+
+- **Catalog section 01 rewritten.** The two founding tier cards ($1,200 → $200 Standard, $2,000 → $500 Showcase), the "optional upkeep" blocks and the Founding Client Program banner are gone. Section 01 now has one plan card: $500 setup + $125/mo, 6-month minimum, first payment $625, with hosting, domain and 2 small edits a month. Next to it is a plain-words fine-print card: minimum term, refund before launch, 2-month early-cancel fee, ownership, no GST/HST. Both cards link to /terms. Under the price: "If you were quoted a different price in writing, that quote applies."
+- **Showcase dropped.** Old section 03 ("Do you actually need Showcase?") was removed and the preview's tier toggle replaced with a static "Sample site" tag. Sections renumbered 01–05. The premium rendering code is kept, unused.
+- **Section 04 → new 03, "Keeping it running afterward":** what the $125/mo covers, and how the term works. The "skip it entirely", "no long-term contract" and "If you'd rather just own it" copy is gone.
+- **Extra edits are $45 small / $150 large everywhere**; every "$15–45" was removed. The $0-down plan stays calls-only (not on the site). No pay button yet: it waits for live Stripe Link 1, and no test link goes on the site.
+- **Claims:** "not a template" / "won't look like anyone else's" → "starts from a layout tested on trades sites, then built out with your services, photos and colours". "I build and run every site myself" → "run by me … you deal with me directly" (on both pages, ahead of Nick's brother doing launches). "Live within a few days of our first chat" → "Usually live within a week of getting your photos".
+- **Samples:** four of the six `.com` sample domains were registered, real businesses' sites, so all six now use the reserved `.example` TLD. The HVAC sample's US-only "EPA certified" became "TSSA licensed". The open-in-new-tab sample page got a "Sample site · made-up business" badge, and the footer says the businesses, domains, reviews and ratings are made up.
+- **About page:** the founding section (10 spots / $1,500 savings / $200 / $500) was replaced with a Pricing section (the same plan, the written-quote line and a /terms link). "Built by hand, not a template mill" and the "no outsourcing / the person who'll build your site" lines were reworded.
+- Meta descriptions on both pages updated (no more "compare Standard vs. Showcase"). /terms is linked in both footers. CLAUDE.md's business rules were rewritten for the one-plan pricing.
+
 ## Terms page at pantaz.ca/terms (2026-12-19)
 
 - **Added `terms.html`**, served at `/terms`. It is a placeholder until a lawyer-checked client agreement exists. Plans: Standard $500 setup + $125/mo (6-month minimum) and No money down $0 + $150/mo (12-month minimum). Full refund if a client cancels before launch, none after. Cancelling after launch but inside the minimum term costs 2 months' fee, or the months left if fewer (Nick confirmed this on 2026-12-19). The minimum term starts on the day of the first payment. A written quote overrides the page.

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <title>About — Pantaz Co.</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Who's behind Pantaz Co. — real person, no agency, no outsourcing. Websites built and run by one local builder in Southwestern Ontario." />
+<meta name="description" content="Who's behind Pantaz Co. — a real person, no agency. Websites for local trades, run locally from London, Ontario." />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -94,20 +94,17 @@
   .value-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
   .value-item p { font-size: 13.5px; margin: 0; }
 
+  /* ---- pricing note (neutral; the clay accent belongs to the CTA below) ---- */
+  .price-note { border: 1px solid var(--line); background: var(--ink-2); border-radius: var(--radius); padding: 16px 18px; margin-top: 14px; }
+  .price-note p { margin: 0 0 8px; font-size: 14px; color: var(--paper); }
+  .price-note p:last-child { margin-bottom: 0; }
+  .price-note a { font-family: var(--mono); font-weight: 600; font-size: 13px; color: var(--navy); }
+
   /* ---- credentials ---- */
   .cred-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
   .cred-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; background: var(--ink-2); text-align: center; }
   .cred-card .cred-num { font-family: var(--display); font-size: 28px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
   .cred-card .cred-label { font-family: var(--mono); font-size: 11.5px; color: var(--paper-faint); margin-top: 4px; text-transform: uppercase; letter-spacing: .05em; }
-  .cred-price-note {
-    border: 1px dashed var(--safety); background: rgba(194,84,42,.08); border-radius: var(--radius);
-    padding: 16px 18px; margin-top: 14px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
-  }
-  .cred-price-was { font-family: var(--mono); font-size: 17px; color: var(--paper-faint); text-decoration: line-through; }
-  .cred-price-now { font-family: var(--display); font-size: 24px; font-weight: 800; color: var(--safety); }
-  .cred-price-line { display: flex; align-items: baseline; gap: 10px; flex-basis: 100%; }
-  .cred-price-tier-label { font-family: var(--mono); font-size: 12px; color: var(--paper-faint); text-transform: uppercase; letter-spacing: .04em; }
-  .cred-price-note p { margin: 6px 0 0; font-size: 13.5px; color: var(--paper); flex-basis: 100%; }
 
   /* ---- CTA ---- */
   .about-cta { text-align: left; }
@@ -165,7 +162,7 @@
     <div>
       <h1>Nick Pantazopoulos</h1>
       <p class="about-loc">London, Ontario</p>
-      <p class="lede">I build and run every Pantaz Co. site myself — no agency, no outsourcing, no account manager relaying messages to someone else who actually does the work. If you're reading this, you're already talking to the person who'll build your site.</p>
+      <p class="lede">Pantaz Co. is run by me, locally — no agency, no account manager relaying messages to someone else who actually does the work. If you're reading this, you're already talking to the person responsible for your site.</p>
     </div>
   </section>
 
@@ -186,7 +183,7 @@
     <ul class="value-list">
       <li class="value-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <div><h3>One point of contact — me</h3><p>Reach me however works for you — call, message, or email — and you'll get the same person who built your site. Not a ticket queue.</p></div>
+        <div><h3>One point of contact — me</h3><p>Reach me however works for you — call, message, or email — and you'll get the person responsible for your site. Not a ticket queue.</p></div>
       </li>
       <li class="value-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -194,30 +191,29 @@
       </li>
       <li class="value-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>
-        <div><h3>Built by hand, not a template mill</h3><p>Every site is built for you — not a generic theme with a logo swapped in.</p></div>
+        <div><h3>Built out for your business</h3><p>Every site starts from a layout tested on trades sites, then gets built out with your services, photos and colours.</p></div>
       </li>
     </ul>
   </section>
 
   <section class="about-credentials">
-    <span class="kicker">Founding Client Program</span>
-    <h2>Ten spots, reduced pricing, real work to show for it</h2>
+    <span class="kicker">Pricing</span>
+    <h2>One plan, built and kept running for you</h2>
     <div class="cred-grid">
-      <div class="cred-card"><div class="cred-num">10</div><div class="cred-label">Founding spots</div></div>
-      <div class="cred-card"><div class="cred-num">1:1</div><div class="cred-label">Direct access to me</div></div>
-      <div class="cred-card"><div class="cred-num">$1,500</div><div class="cred-label">Max founding savings</div></div>
+      <div class="cred-card"><div class="cred-num">$500</div><div class="cred-label">Setup</div></div>
+      <div class="cred-card"><div class="cred-num">$125/mo</div><div class="cred-label">Hosting, domain &amp; edits</div></div>
+      <div class="cred-card"><div class="cred-num">6 months</div><div class="cred-label">Minimum term</div></div>
     </div>
-    <div class="cred-price-note">
-      <div class="cred-price-line"><span class="cred-price-was">$1,200</span><span class="cred-price-now">$200</span><span class="cred-price-tier-label">Standard</span></div>
-      <div class="cred-price-line"><span class="cred-price-was">$2,000</span><span class="cred-price-now">$500</span><span class="cred-price-tier-label">Showcase</span></div>
-      <p>I'm opening a small number of spots at reduced pricing in exchange for being able to show the finished sites as my local portfolio. Limited to 10 founding clients.</p>
+    <div class="price-note">
+      <p>Your first payment is $625: the setup plus your first month. It includes 2 small edits a month; bigger or extra edits are $45 small or $150 large, quoted before any work starts. Full refund if you cancel before your site goes live. No GST/HST is charged right now.</p>
+      <p>If you were quoted a different price in writing, that quote applies. <a href="/terms">Read the full terms →</a></p>
     </div>
   </section>
 
   <section class="about-cta">
     <span class="kicker">Get in touch</span>
     <h2>Talk to me directly — not a form that goes nowhere</h2>
-    <p style="margin-top:10px;">No account managers, no offshore dev queue. A message here reaches the person actually building your site.</p>
+    <p style="margin-top:10px;">No account managers, no offshore dev queue. A message here reaches the person responsible for your site.</p>
     <div class="cta-row">
       <a href="tel:+18254383626" class="btn-cta">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -231,7 +227,7 @@
   </section>
 
   <footer>
-    <p>Pantaz Co. — sites for local trades. <a href="index.html">Back to the catalog</a>.</p>
+    <p>Pantaz Co. — sites for local trades. <a href="index.html">Back to the catalog</a> · <a href="/terms">Terms</a></p>
   </footer>
 
 </div>

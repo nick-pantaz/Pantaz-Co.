@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <title>Pantaz Co. Site Catalog</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Pantaz Co. builds websites for local trades in Southwestern Ontario. Pick your trade, compare Standard vs. Showcase, and see real pricing — one link, no separate demos to send." />
+<meta name="description" content="Pantaz Co. builds and runs websites for local trades in Southwestern Ontario. See sample sites for your trade and the price: $500 setup + $125/mo, with hosting, your domain and monthly edits included." />
 <meta property="og:title" content="Pantaz Co. Site Catalog" />
-<meta property="og:description" content="Pick your trade, compare Standard vs. Showcase, and see real pricing — Pantaz Co. builds sites for local trades in Southwestern Ontario." />
+<meta property="og:description" content="Sample sites for your trade and one clear price: $500 setup + $125/mo, hosting, domain and edits included. Pantaz Co. builds sites for local trades in Southwestern Ontario." />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -121,11 +121,8 @@
   .browser-url b { color: var(--paper); font-weight: 600; }
   .browser-tag {
     font-family: var(--mono); font-size: 11px; letter-spacing: .08em; padding: 3px 8px; border: 1px solid var(--live-accent, var(--safety));
-    border-radius: 999px; color: var(--live-accent, var(--safety)); background: none; cursor: pointer;
-    transition: background .15s ease, color .15s ease;
+    border-radius: 999px; color: var(--live-accent, var(--safety)); background: none;
   }
-  .browser-tag:hover { background: var(--live-accent, var(--safety)); color: #fff; }
-  .browser-tag:focus-visible { outline: 2px solid var(--live-accent, var(--safety)); outline-offset: 2px; }
   .browser-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; flex: 1 1 auto; }
   .open-tab-btn {
     font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--paper);
@@ -151,55 +148,33 @@
   }
   .preview-frame > div { height: 100%; overflow-y: auto; scroll-behavior: smooth; }
 
-  /* ---- pricing / tier cards (also the tier picker) ---- */
-  .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+  /* ---- pricing: one plan card + the fine print beside it ---- */
+  .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
   .price-card {
     display: block; width: 100%; text-align: left; font: inherit; color: inherit;
-    background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; cursor: pointer;
-    transition: border-color .15s ease, background .15s ease;
+    background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
   }
-  .price-card:hover { border-color: var(--paper-faint); }
-  .price-card:focus-visible { outline: 2px solid var(--safety); outline-offset: 2px; }
-  .price-card[aria-pressed="true"] { background: var(--ink-3); border-color: var(--safety); }
+  .price-card.price-main { border-top: 3px solid var(--navy); }
   .price-tier-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .price-tier { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--paper-faint); }
-  .price-card[aria-pressed="true"] .price-tier { color: var(--safety); }
-  .price-picked {
-    font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; color: var(--safety);
-    border: 1px solid var(--safety); border-radius: 999px; padding: 2px 7px; opacity: 0; transition: opacity .15s ease;
-  }
-  .price-card[aria-pressed="true"] .price-picked { opacity: 1; }
+  .price-tier { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); }
   .price-amount {
     font-family: var(--display); font-size: 42px; font-weight: 800; margin: 6px 0 1px;
     font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
   }
-  .price-was { font-size: 22px; font-weight: 700; color: var(--paper-faint); text-decoration: line-through; }
+  .price-nw { white-space: nowrap; }
+  .price-amount .price-plus { font-size: 22px; font-weight: 700; color: var(--paper-faint); }
+  .price-amount .price-mo { font-size: 22px; font-weight: 700; color: var(--paper-dim); }
+  .price-quote-note { font-size: 13px; color: var(--paper); margin: 16px 0 0; padding-top: 13px; border-top: 1px solid var(--line); }
+  .price-fine-list { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 11px; }
+  .price-fine-list li { font-size: 13.5px; color: var(--paper-dim); padding-left: 18px; position: relative; }
+  .price-fine-list li::before { content: "—"; position: absolute; left: 0; color: var(--paper-faint); }
+  .price-fine-list strong { color: var(--paper); font-weight: 700; }
+  .terms-link { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--navy); }
   .price-sub { font-size: 13px; color: var(--paper-faint); font-family: var(--mono); margin-bottom: 6px; }
   .price-tagline { font-size: 13.5px; color: var(--paper-dim); margin-bottom: 16px; }
   .price-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
   .price-list li { font-size: 13.5px; color: var(--paper-dim); padding-left: 18px; position: relative; }
   .price-list li::before { content: "—"; position: absolute; left: 0; color: var(--paper-faint); }
-
-  /* upkeep/retainer breakdown inside each price card */
-  .retainer-split { margin-top: 15px; border-top: 1px solid var(--line); padding-top: 13px; }
-  .retainer-split .rs-head {
-    font-family: var(--mono); font-size: 11px; letter-spacing: .09em; text-transform: uppercase;
-    color: var(--paper-faint); margin: 0 0 9px;
-  }
-  .retainer-split dl { margin: 0; display: flex; flex-direction: column; gap: 0; }
-  .retainer-split dd + dt { margin-top: 12px; }
-  .retainer-split dt { font-size: 13px; font-weight: 700; color: var(--paper); }
-  .retainer-split dd { margin: 3px 0 0; font-size: 12.5px; color: var(--paper-dim); line-height: 1.45; }
-
-  .founding-banner {
-    border: 1px dashed var(--safety); background: rgba(194,84,42,.08); border-radius: var(--radius);
-    padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; margin-bottom: 28px;
-  }
-  .founding-banner svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--safety); margin-top: 2px; }
-  .founding-banner .founding-head-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 8px; }
-  .founding-banner h3 { font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--paper); margin: 0; }
-  .founding-banner p { font-size: 14px; color: var(--paper-dim); }
-  .founding-limit { font-family: var(--mono); font-size: 11.5px; letter-spacing: .03em; color: var(--paper-faint); }
 
   /* ---- why premium ---- */
   .why-premium { padding: 44px 0 10px; border-top: 1px solid var(--line-soft); margin-top: 6px; }
@@ -338,62 +313,36 @@
   <section class="base-not-ceiling">
     <p class="bnc-eyebrow">A note before you pick</p>
     <h2>This is the base — not the ceiling.</h2>
-    <p>Every color, section, and animation on this page is a starting point, not a limit. Want more motion than Showcase shows here? Less? A different layout, extra pages, a custom interaction built just for you? All of it's on the table. Your site is built around your business, so it won't look like anyone else's — including the other five trades you can preview right here.</p>
+    <p>Every site starts from a layout tested on trades sites, then gets built out with your services, photos and colours. The samples below show the format. Want a section added or dropped, or something specific to how you work? Ask — anything beyond the included edits is quoted before any work starts.</p>
   </section>
 
   <section class="picker">
-    <span class="picker-label">01 — Choose a tier</span>
-    <div class="price-grid" role="tablist">
-      <div class="price-card" id="cardStandard" role="tab" tabindex="0" aria-pressed="true">
-        <div class="price-tier-row"><p class="price-tier">Standard</p><span class="price-picked">SELECTED</span></div>
-        <p class="price-amount"><span class="price-was">$1,200</span>$200</p>
-        <p class="price-sub">founding price · one-time build</p>
-        <p class="price-tagline">Fast, no-nonsense, mobile-first. What most leads should see first.</p>
+    <span class="picker-label">01 — The price</span>
+    <div class="price-grid">
+      <div class="price-card price-main">
+        <div class="price-tier-row"><p class="price-tier">Your website</p></div>
+        <p class="price-amount"><span class="price-nw">$500 <span class="price-plus">setup +</span></span> <span class="price-nw">$125<span class="price-mo">/mo</span></span></p>
+        <p class="price-sub">6-month minimum · first payment $625</p>
+        <p class="price-tagline">Built, launched and kept running for you.</p>
         <ul class="price-list">
-          <li>Fast, mobile-first single-page site</li>
-          <li>Services, testimonials, contact form &amp; map</li>
-          <li>Completely hands-off — the technical setup happens on my end, you never have to think about it</li>
+          <li>Fast, mobile-first site with your services, reviews, contact form &amp; map</li>
+          <li>Hosting and your domain name included</li>
+          <li>2 small edits a month included (hours, prices, new photos, a new service)</li>
+          <li>Extra or larger edits: $45 small, $150 large, quoted before any work starts</li>
+          <li>Completely hands-off — the technical setup happens on my end</li>
         </ul>
-        <div class="retainer-split">
-          <p class="rs-head">Upkeep — optional either way</p>
-          <dl>
-            <dt>Retainer · $60/mo founding rate, then $100/mo</dt>
-            <dd>$60/mo is the founding rate for your first 6 months. Hosting, support, and 2 free small edits a month, with extras at $15–45 each.</dd>
-            <dt>No retainer</dt>
-            <dd>$45 a small edit, $150 a large one, only when you want one. Hosting becomes yours to arrange — I'll point you the right way.</dd>
-          </dl>
-        </div>
+        <p class="price-quote-note">If you were quoted a different price in writing, that quote applies.</p>
       </div>
-      <div class="price-card" id="cardPremium" role="tab" tabindex="0" aria-pressed="false">
-        <div class="price-tier-row"><p class="price-tier">Showcase</p><span class="price-picked">SELECTED</span></div>
-        <p class="price-amount"><span class="price-was">$2,000</span>$500</p>
-        <p class="price-sub">founding price · one-time build</p>
-        <p class="price-tagline">Same site, with scroll motion and animated stats that make your work stand out.</p>
-        <ul class="price-list">
-          <li>Everything in Standard</li>
-          <li>Scroll animation &amp; polished motion throughout</li>
-          <li>Photo direction — guidance on getting shots that put your work in the best light</li>
+      <div class="price-card">
+        <div class="price-tier-row"><p class="price-tier">The fine print, in plain words</p></div>
+        <ul class="price-fine-list">
+          <li><strong>6-month minimum,</strong> starting the day of your first payment. After that it's month to month.</li>
+          <li><strong>Full refund</strong> if you cancel before your site goes live.</li>
+          <li><strong>Cancelling early</strong> after launch costs two months' fee (or the months left, if fewer). No fee after the minimum.</li>
+          <li><strong>It's yours:</strong> your domain, text, photos and logo stay yours, and you get a copy of your site files if you leave.</li>
+          <li><strong>No GST/HST</strong> is charged right now. Prices are in Canadian dollars.</li>
         </ul>
-        <div class="retainer-split">
-          <p class="rs-head">Upkeep — optional either way</p>
-          <dl>
-            <dt>Retainer · $60/mo founding rate, then $100/mo</dt>
-            <dd>$60/mo is the founding rate for your first 6 months. Hosting, support, and 2 free small edits a month, with extras at $15–45 each.</dd>
-            <dt>No retainer</dt>
-            <dd>$45 a small edit, $150 a large one, only when you want one. Hosting becomes yours to arrange — I'll point you the right way.</dd>
-          </dl>
-        </div>
-      </div>
-    </div>
-
-    <div class="founding-banner">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>
-      <div>
-        <div class="founding-head-row">
-          <h3>Founding Client Program</h3>
-          <span class="founding-limit">Limited to 10 founding clients.</span>
-        </div>
-        <p>I'm opening a small number of spots at reduced pricing in exchange for being able to show the finished sites as my local portfolio. As a founding client, take $1,000 off Standard (pay $200 upfront) or $1,500 off Showcase (pay $500 upfront). The retainer's still optional — but if you want one, it's $60/mo for your first six months instead of the standard $100/mo. Once the founding spots are filled, pricing returns to full with an optional $100/mo retainer for hosting, edits, and support.</p>
+        <p class="price-quote-note"><a class="terms-link" href="/terms">Read the full terms →</a></p>
       </div>
     </div>
 
@@ -403,9 +352,9 @@
 
   <section class="preview-wrap">
     <div class="browser-bar">
-      <span class="browser-url">🔒 <b id="barUrl">brighthorizoncleaning.com</b></span>
+      <span class="browser-url">🔒 <b id="barUrl">brighthorizoncleaning.example</b></span>
       <div class="browser-actions">
-        <button type="button" class="browser-tag" id="barTag" aria-label="Switch to Showcase">STANDARD</button>
+        <span class="browser-tag browser-tag-static">SAMPLE SITE</span>
         <a class="open-tab-btn" id="openTabBtn" href="#" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
           Open in new tab
@@ -419,72 +368,39 @@
   </section>
 
   <section class="why-premium">
-    <span class="picker-label">03 — Do you actually need Showcase?</span>
-    <h2>Not every business needs it — here's how to tell.</h2>
+    <span class="picker-label">03 — Keeping it running afterward</span>
+    <h2>Your website stays my problem — that's what the $125/mo is for.</h2>
 
     <div class="upgrade-note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
-      <p>Not sure yet? Start with Standard. Every Standard build can move to Showcase later for the price difference — same content, same structure, just the motion and photo treatment layered on top. No rebuild required.</p>
+      <p>The monthly plan is part of the price, not an add-on. It's what keeps your site online, up to date and looked after, so you never have to think about it.</p>
     </div>
 
     <div class="fit-grid">
-      <div class="fit-card fit-premium">
-        <p class="fit-label">Who should go Showcase</p>
+      <div class="fit-card fit-standard">
+        <p class="fit-label">What the monthly covers</p>
         <ul class="fit-list">
-          <li>The work itself is the pitch — before/after photos and finished spaces are what sells, and scroll motion makes people actually look at them.</li>
-          <li>Higher-ticket, considered purchases, where a polished site signals the same care as the work itself.</li>
-          <li>You're competing with other slick, well-funded businesses online, not just word of mouth.</li>
-          <li>Customers browse and compare before they call — they're not dialing mid-emergency.</li>
+          <li>Hosting and your domain name — nothing separate to set up or pay for.</li>
+          <li>2 small edits a month (hours, prices, new photos, a new service).</li>
+          <li>Bigger or extra edits at $45 small, $150 large — always quoted before any work starts.</li>
+          <li>Text or call directly when something needs changing.</li>
         </ul>
-        <p class="fit-examples"><strong>Good fit:</strong> auto detailing, high-end landscaping &amp; hardscaping, custom home builders, boutique renovations.</p>
       </div>
       <div class="fit-card fit-standard">
-        <p class="fit-label">Who's fine with Standard</p>
+        <p class="fit-label">How the term works</p>
         <ul class="fit-list">
-          <li>The customer is searching because something's broken — they want speed and a phone number, not a design experience.</li>
-          <li>An older or referral-driven customer base, where extra motion can read as salesy instead of trustworthy.</li>
-          <li>Every animation adds load time — a real cost for someone on a bad connection mid-emergency.</li>
-          <li>You want it live fast and affordable, with the option to upgrade once it's already working.</li>
+          <li>Your first payment is $625: the $500 setup plus your first month.</li>
+          <li>6-month minimum from that first payment, then month to month.</li>
+          <li>Cancel by text or email. A full refund if your site isn't live yet; after launch, leaving inside the minimum costs two months' fee (or the months left, if fewer).</li>
+          <li>Your domain, text, photos and logo stay yours either way.</li>
         </ul>
-        <p class="fit-examples"><strong>Good fit:</strong> plumbing, HVAC repair, appliance repair, handyman, most cleaning services.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="why-premium">
-    <span class="picker-label">04 — Keeping it running afterward</span>
-    <h2>Your website stays my problem — $100/mo, or don't take it at all.</h2>
-
-    <div class="upgrade-note">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
-      <p>Not sure yet? You don't have to decide now — pick it up later any time, or skip it entirely. The build itself doesn't change either way.</p>
-    </div>
-
-    <div class="fit-grid">
-      <div class="fit-card fit-premium">
-        <p class="fit-label">If you want the retainer</p>
-        <ul class="fit-list">
-          <li>Hosting's on me — nothing separate to set up or pay for.</li>
-          <li>2 free small edits a month (hours, pricing, new photos, a new service), with extras at $15–45 each.</li>
-          <li>Text or call me directly when something needs changing.</li>
-          <li>$60/mo for your first 6 months as a founding client, then $100/mo — no long-term contract.</li>
-        </ul>
-        <p class="fit-examples"><strong>Good fit:</strong> anyone who'd rather never think about the site again once it's live.</p>
-      </div>
-      <div class="fit-card fit-standard">
-        <p class="fit-label">If you'd rather just own it</p>
-        <ul class="fit-list">
-          <li>No recurring cost while you don't need anything changed.</li>
-          <li>$45 for a small edit, $150 for a large one — only when you actually want one.</li>
-          <li>Hosting becomes your own call — I'll point you in the right direction, it's not locked to me.</li>
-        </ul>
-        <p class="fit-examples"><strong>Good fit:</strong> businesses that don't expect to touch the site much after launch.</p>
+        <p class="fit-examples"><a class="terms-link" href="/terms">Read the full terms →</a></p>
       </div>
     </div>
   </section>
 
   <section class="highlights">
-    <span class="picker-label">05 — Why this works</span>
+    <span class="picker-label">04 — Why this works</span>
     <h2>Built to actually get you calls</h2>
     <div class="highlight-grid">
       <div class="highlight-card">
@@ -514,20 +430,20 @@
       </div>
       <div class="highlight-card">
         <div class="highlight-icon" data-icon="sliders"></div>
-        <h3>Built around you, not a template</h3>
-        <p>This catalog shows the format — your actual site gets your real services, copy, colors, sections, and animations. Add a page, drop one, dial the motion up or down, change anything. You're not locked into what's on screen here.</p>
+        <h3>Built out for your business</h3>
+        <p>Every site starts from a layout tested on trades sites, then gets built out with your services, photos and colours. Want a section added or dropped? Just ask — you're not locked into what's on screen here.</p>
       </div>
     </div>
   </section>
 
   <section class="about-founder">
-    <span class="picker-label">06 — Who's building this</span>
+    <span class="picker-label">05 — Who's behind this</span>
     <div class="founder-row">
       <div class="founder-photo"><img src="headshot.png" alt="Nick Pantazopoulos" /></div>
       <div>
         <h2>Nick Pantazopoulos</h2>
         <p class="founder-loc">London, Ontario</p>
-        <p class="founder-bio">I build and run every site myself — no agency, no hand-off to someone overseas. If something needs fixing after launch, you're calling me directly.</p>
+        <p class="founder-bio">Pantaz Co. is run by me, here in London — no agency, no account manager, nothing sent overseas. If something needs fixing after launch, you deal with me directly.</p>
       </div>
     </div>
 
@@ -536,7 +452,7 @@
       <ol class="timeline-list">
         <li><span class="timeline-num">1</span><span><strong>Tell me about your business</strong> — call, message, or email, whichever's easiest for you. Service area, what you want on the site.</span></li>
         <li><span class="timeline-num">2</span><span><strong>Send a few photos</strong> — your crew, your work, your storefront. Phone photos are fine.</span></li>
-        <li><span class="timeline-num">3</span><span><strong>Live within a few days of our first chat</strong> — you review it once, I make changes, it goes live.</span></li>
+        <li><span class="timeline-num">3</span><span><strong>Usually live within a week of getting your photos</strong> — you review it, I make changes, it goes live.</span></li>
       </ol>
     </div>
 
@@ -553,8 +469,8 @@
   </section>
 
   <footer class="catalog-footer">
-    <p>Every business, phone number, and photo above is placeholder demo content built to show the format — your actual site is custom-built around your real business, service area, and photos.</p>
-    <p class="contact-line">Or reach me directly at <span><a href="tel:+18254383626">(825) 438-3626</a></span> · <a href="mailto:Nick@Pantaz.ca">Nick@Pantaz.ca</a></p>
+    <p>Every business, domain, review, rating, phone number and photo in the samples above is made up to show the format — your actual site is built out with your real business, service area and photos.</p>
+    <p class="contact-line">Or reach me directly at <span><a href="tel:+18254383626">(825) 438-3626</a></span> · <a href="mailto:Nick@Pantaz.ca">Nick@Pantaz.ca</a> · <a href="/terms">Terms</a></p>
   </footer>
 
 </div>
@@ -613,7 +529,7 @@
   const trades = {
     cleaning: {
       label: "Cleaning", navIcon: "cloth", accent: "#0f5f4f", accentDark: "#0a4a3d", accentSoft: "#e8f2ef",
-      business: "Bright Horizon Cleaning", domain: "brighthorizoncleaning.com",
+      business: "Bright Horizon Cleaning", domain: "brighthorizoncleaning.example",
       tagline: "Spotless homes, on your schedule.",
       subheading: "Residential & light-commercial cleaning. Licensed, insured, and background-checked crews — the same two people every visit.",
       phoneDisplay: "(519) 555-0142", phoneHref: "+15195550142",
@@ -638,7 +554,7 @@
 
     landscaping: {
       label: "Landscaping", navIcon: "mower", accent: "#3f7d32", accentDark: "#2f5f26", accentSoft: "#e6f0e2",
-      business: "Fieldstone Landscaping Co.", domain: "fieldstonelandscaping.com",
+      business: "Fieldstone Landscaping Co.", domain: "fieldstonelandscaping.example",
       tagline: "Lawns and grounds, handled right.",
       subheading: "Weekly maintenance to full hardscape builds. Licensed, insured, and locally owned — one crew that gets to know your property.",
       phoneDisplay: "(226) 555-0198", phoneHref: "+12265550198",
@@ -663,7 +579,7 @@
 
     "general-contracting": {
       label: "General Contracting", navIcon: "ruler", accent: "#b5651d", accentDark: "#8f4f16", accentSoft: "#f3e6d7",
-      business: "Ironclad Builders", domain: "ironcladbuilders.com",
+      business: "Ironclad Builders", domain: "ironcladbuilders.example",
       tagline: "From blueprint to walkthrough.",
       subheading: "Remodels, additions, and structural work — licensed, bonded, and permit-ready from day one.",
       phoneDisplay: "(519) 555-0117", phoneHref: "+15195550117",
@@ -688,12 +604,12 @@
 
     hvac: {
       label: "HVAC", navIcon: "thermometer", accent: "#1c6ea4", accentDark: "#15537c", accentSoft: "#dcedf6",
-      business: "Steady State HVAC", domain: "steadystatehvac.com",
+      business: "Steady State HVAC", domain: "steadystatehvac.example",
       tagline: "Heat when it's cold. Cool when it's not.",
-      subheading: "Repair, install, and maintenance for every major system — licensed, EPA certified, and on call 24/7.",
+      subheading: "Repair, install, and maintenance for every major system — TSSA licensed, fully insured, and on call 24/7.",
       phoneDisplay: "(226) 555-0163", phoneHref: "+12265550163",
       area: "Ingersoll · Norwich · Tillsonburg",
-      badges: ["Licensed & Insured", "EPA Certified", "24/7 Emergency Line", "14 Years in Business"],
+      badges: ["Licensed & Insured", "TSSA Licensed", "24/7 Emergency Line", "14 Years in Business"],
       stats: [["14", "", "Years in business"], ["6000", "+", "Service calls"], ["4.9", "", "Average rating"]],
       services: [
         ["flame", "Furnace Repair & Install", "Same-day repair calls and clean installs backed by a labor warranty."],
@@ -713,7 +629,7 @@
 
     handyman: {
       label: "Handyman", navIcon: "hammer", accent: "#c1440e", accentDark: "#963409", accentSoft: "#f5e2d8",
-      business: "No Job Too Small Handyman", domain: "nojobtoosmall.com",
+      business: "No Job Too Small Handyman", domain: "nojobtoosmall.example",
       tagline: "The list you've been putting off, finally done.",
       subheading: "One call for the whole list — repairs, assembly, patching, and small installs, done right the first time.",
       phoneDisplay: "(519) 555-0184", phoneHref: "+15195550184",
@@ -738,7 +654,7 @@
 
     "car-detailing": {
       label: "Car Detailing", navIcon: "car", accent: "#a4243b", accentDark: "#7d1b2c", accentSoft: "#f6dde1",
-      business: "Prestige Auto Detailing", domain: "prestigeautodetailing.com",
+      business: "Prestige Auto Detailing", domain: "prestigeautodetailing.example",
       tagline: "Show-quality detail, every time.",
       subheading: "Interior and exterior detailing for daily drivers and weekend cars alike — hand-washed and hand-finished, never a tunnel.",
       phoneDisplay: "(519) 555-0176", phoneHref: "+15195550176",
@@ -1063,10 +979,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${data.business} — ${TIER_LABEL[tier]} demo</title>
-<style>html,body{margin:0;}html{scroll-behavior:smooth;}${buildDemoCSS(data, tier)}</style>
+<title>${data.business} — sample site</title>
+<style>html,body{margin:0;}html{scroll-behavior:smooth;}${buildDemoCSS(data, tier)}
+.pz-sample-badge{position:fixed;left:12px;bottom:12px;z-index:9999;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;background:#1c1b19;color:#fff;padding:7px 10px;border-radius:999px;opacity:.85;pointer-events:none;}
+@media (max-width:720px){.pz-sample-badge{bottom:auto;top:10px;}}</style>
 </head>
-<body>${buildDemoHTML(data, tier)}${buildStandaloneScript(tier)}</body>
+<body>${buildDemoHTML(data, tier)}<div class="pz-sample-badge">Sample site · made-up business</div>${buildStandaloneScript(tier)}</body>
 </html>`;
   }
 
@@ -1123,17 +1041,16 @@
   // ============================================================
   // Controller
   // ============================================================
+  // One plan since 2026-12-19: the Showcase tier was dropped, so the samples
+  // always render the "standard" look. The "premium" code paths in
+  // buildDemoCSS/buildDemoHTML/wireDemo are kept, unused, in case motion comes
+  // back as an add-on.
   const state = { trade: "cleaning", tier: "standard" };
-  // Display names for the tiers. The internal keys stay "standard"/"premium"
-  // everywhere (state, CSS hooks, element ids) — only the visible label changes.
   const TIER_LABEL = { standard: "Standard", premium: "Showcase" };
   const swatchRow = document.getElementById("swatchRow");
   const demoHost = document.getElementById("demoHost");
   const shadow = demoHost.attachShadow({ mode: "open" });
-  const cardStandard = document.getElementById("cardStandard");
-  const cardPremium = document.getElementById("cardPremium");
   const barUrl = document.getElementById("barUrl");
-  const barTag = document.getElementById("barTag");
   const previewFrame = document.getElementById("previewFrame");
   const openTabBtn = document.getElementById("openTabBtn");
   let lastBlobUrl = null;
@@ -1153,18 +1070,6 @@
     swatchRow.appendChild(btn);
   });
 
-  [[cardStandard, "standard"], [cardPremium, "premium"]].forEach(([card, tier]) => {
-    card.addEventListener("click", () => { state.tier = tier; render(); });
-    card.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); state.tier = tier; render(); }
-    });
-  });
-
-  barTag.addEventListener("click", () => {
-    state.tier = state.tier === "standard" ? "premium" : "standard";
-    render();
-  });
-
   function render() {
     const data = trades[state.trade];
     shadow.innerHTML = `<style>${buildDemoCSS(data, state.tier)}</style>${buildDemoHTML(data, state.tier)}`;
@@ -1174,11 +1079,7 @@
       const key = Object.keys(trades)[i];
       btn.setAttribute("aria-pressed", key === state.trade ? "true" : "false");
     });
-    cardStandard.setAttribute("aria-pressed", state.tier === "standard" ? "true" : "false");
-    cardPremium.setAttribute("aria-pressed", state.tier === "premium" ? "true" : "false");
     barUrl.textContent = data.domain;
-    barTag.textContent = TIER_LABEL[state.tier].toUpperCase();
-    barTag.setAttribute("aria-label", state.tier === "standard" ? "Switch to Showcase" : "Switch to Standard");
     previewFrame.style.setProperty("--live-accent", data.accent);
     previewFrame.scrollTop = 0;
 

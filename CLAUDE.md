@@ -4,7 +4,7 @@ Context for Claude Code (or any AI agent) working in this repo. Read this before
 
 ## What this is
 
-The sales catalog + About page for **Pantaz Co.**, Nick Pantazopoulos's side business building websites for local trades in Southwestern Ontario, run alongside a full-time engineering degree at Western University. Pick a trade, compare Standard vs. Showcase, see real pricing. Live at **pantaz.ca** and **pantaz.ca/about.html**.
+The sales catalog + About page for **Pantaz Co.**, Nick Pantazopoulos's side business building websites for local trades in Southwestern Ontario, run alongside a full-time engineering degree at Western University. Pick a trade, see sample sites and the price. Live at **pantaz.ca**, **pantaz.ca/about.html** and **pantaz.ca/terms**.
 
 ## Why this file exists
 
@@ -18,7 +18,7 @@ Two self-contained files, no build step, no package.json, no dependencies:
 - `index.html` — the catalog. Inline `<style>` for the shell, inline `<script>` for logic and the `trades` data object (six entries: Cleaning, Landscaping, General Contracting, HVAC, Handyman, Car Detailing). Each demo trade renders into a Shadow DOM host so its CSS never leaks into (or is affected by) the Pantaz Co. shell around it — treat that isolation as load-bearing, not incidental.
 - `about.html` — real bio content, not a template. Shares the brand shell CSS pattern but is its own file.
 
-Section order on the catalog is intentional and numbered in the UI (01 tier → 02 trade → preview → 03 Showcase-or-not → 04 retainer explainer → 05 why-this-works → 06 who's-building-this) — tier before trade was a deliberate swap from the original order. Don't reorder without being asked.
+Section order on the catalog is intentional and numbered in the UI (01 price → 02 trade → preview → 03 what the monthly covers → 04 why-this-works → 05 who's-behind-this). Price before trade was a deliberate choice; Showcase's old section 03 was removed on 2026-12-19. Don't reorder without being asked.
 
 **Icon sizing gotcha:** the shared `svg(name)` helper outputs a bare `<svg viewBox="0 0 24 24">` with no `width`/`height` — every icon usage needs its own CSS rule to size it (e.g. `.service-icon svg { width: 20px; height: 20px; }`), or the browser falls back to its default ~300×150px replaced-element size and it renders massive. This has bitten two icons already (`.phone-pill svg`, `.mobile-call-bar svg`). When adding any new `${svg(...)}` usage, add a matching sized selector in the same commit.
 
@@ -36,27 +36,24 @@ Full brand source: https://claude.ai/code/artifact/5050bcb2-b0df-4327-a186-32d78
 
 ## Business rules encoded in the copy — treat as data, verify against the live site before changing (this has been revised several times already)
 
-- Tier names: the higher tier is **Showcase** in all visitor-facing copy; its internal key stays `premium` (`tier === "premium"`, `isPremium`, `cardPremium`, `.fit-premium`, `.why-premium`). A `TIER_LABEL` map turns the key into the display name — don't rename the keys.
-- Standard $1,200 / Showcase $2,000 regular price, one-time build.
-- **Founding discount** (first 10 clients, not five): $1,000 off Standard ($200 upfront) or $1,500 off Showcase ($500 upfront). No retainer required to get this discount. The founding banner (and the About page's founding section) now say a static "Limited to 10 founding clients." — there is no live spots-filled counter anymore, so nothing to hand-update as clients sign on.
-- **Retainer** (optional, either tier, either founding or not): $100/mo — hosting, support, 2 free small edits/month included; extra edits beyond that are $15–45 each. This edit allowance is the same for every retainer client, founding or not.
-- **Founding clients who also take the retainer**: $60/mo for their first 6 months, then $100/mo. The only founding difference is the price — same 2 free edits/month and $15–45 extras. (An earlier "unlimited small edits forever" signing bonus was dropped on 2026-10-07; don't reintroduce it.)
-- **No retainer at all**: $45 for a small edit, $150 for a large one, billed per request. Hosting is NOT included without the retainer — that's the client's own responsibility (Nick points them in the right direction but doesn't bundle it). This is a real, deliberate distinction — don't blend the "skip retainer" rate with the "retainer extra-edit" rate; they're different numbers for different situations.
-- Any Standard build can move to Showcase later for the price difference, same content/structure.
+Current pricing (decided 2026-12-15, on the site since 2026-12-19, following the audit in the claude.ai project's `claude/pantaz-site-audit.md`):
+
+- **One plan on the site: $500 setup + $125/mo, 6-month minimum** (first payment $625). It includes hosting, the client's domain and 2 small edits a month.
+- **Extra or larger edits: $45 small, $150 large**, quoted before any work starts. The old "$15–45" range is gone; don't reintroduce it.
+- **$0 setup + $150/mo, 12-month minimum** is a fallback for calls only, offered when a lead can't pay setup. It's on `/terms` but deliberately **not** on the catalog or About page.
+- **Showcase was dropped on 2026-12-19** (one price is easier to sell). The samples always render the `"standard"` look. The `premium` code paths in `buildDemoCSS`/`buildDemoHTML`/`wireDemo`, `TIER_LABEL` and the `.fit-premium`/`.why-premium` CSS hooks are kept, unused, in case motion comes back as an add-on. The $1,000 + $200/mo premium tier is on hold.
+- **No founding program and no build-only option on the site anymore.** But prices already quoted are honoured with no end date: the founding $200 / $500 Stripe links on demo "Claim this site" bars, Gary's $40/mo, and his referrals at $0 + $60/mo. Don't turn those off or edit them. Under the price, the site says "If you were quoted a different price in writing, that quote applies."
+- Until Pantaz Co. registers for GST/HST, the site says none is charged. Never write "plus HST".
+- A "Get started" pay button using live Stripe Link 1 ($500 + $125/mo) is planned. **Never put a Stripe test link on the live site**; add the button only once the live link exists.
+- Copy claims to keep accurate: sites "start from a layout tested on trades sites, then get built out with your services, photos and colours". Don't write "not a template" or "won't look like anyone else's", because demos come from the template plus a site.json. "Run by me / you deal with me directly" is fine, but don't write "I build every site myself" (Nick's brother will do launches and edits). Never promise a launch date beyond "usually live within a week of getting your photos".
+- Samples: domains use the reserved `.example` TLD (four of the old `.com` names were real businesses' sites). The preview bar and the open-in-new-tab page carry a "Sample site" label. The HVAC sample cites TSSA, not the US-only EPA certification.
 - No referral program exists currently — one was drafted, then explicitly pulled because terms weren't finalized. If asked to add one, treat it as a fresh decision (ask for the actual terms), not a restore of something removed.
 
-**If a request implies changing any of the above, treat it as a real business decision worth a quick confirmation rather than a copy edit** — this project's pricing/retainer terms have been revised multiple times in-session, usually because an earlier version turned out to be unclear or inconsistent once written out. Reread the current live copy before assuming you know the terms; this file can lag the site by a commit or two.
-
-### New pricing for new leads (decided 2026-12-15, not on the catalog yet)
-
-- Every new lead is now offered **$500 setup + $125/mo, 6-month minimum** (first payment $625), with **$0 setup + $150/mo, 12-month minimum** as the fallback. The $1,000 + $200/mo premium tier is on hold.
-- The catalog (`index.html`) and About page still show the founding/retainer pricing above. Swapping them is a planned, separate change that waits until the live Stripe links for the new plans exist. Until then, don't change catalog prices unless Nick asks.
-- Prices already quoted are honoured with no end date. That includes the founding $200 / $500 Stripe links on demo "Claim this site" bars and Gary's $40/mo. Don't turn those off or edit them.
-- Until Pantaz Co. registers for GST/HST, don't charge it or write "plus HST".
+**If a request implies changing any of the above, treat it as a real business decision worth a quick confirmation rather than a copy edit** — this project's pricing terms have been revised multiple times, usually because an earlier version turned out to be unclear or inconsistent once written out. Reread the current live copy before assuming you know the terms; this file can lag the site by a commit or two.
 
 ## Terms page (`terms.html`, served at `/terms`)
 
-Placeholder client terms for the new plans, published 2026-12-19, until a lawyer-checked client agreement exists. The page contains rules Nick confirmed: a full refund if a client cancels before launch and none after; a flat early-cancel fee of 2 months' fee (or the months left, if fewer); and the minimum term starts on the day of the first payment. A written quote overrides the page. Stripe's terms checkbox on the new payment links points here, so treat any wording change as a business decision, and update "Last updated" when the text changes. It isn't linked from the catalog yet, because the catalog still shows the old prices.
+Placeholder client terms, published 2026-12-19, until a lawyer-checked client agreement exists. The page contains rules Nick confirmed: a full refund if a client cancels before launch and none after; a flat early-cancel fee of 2 months' fee (or the months left, if fewer); and the minimum term starts on the day of the first payment. A written quote overrides the page. Stripe's terms checkbox on the new payment links points here, so treat any wording change as a business decision, and update "Last updated" when the text changes. It's linked from the catalog's price section and footer, and from the About page's pricing section and footer. The pricing summaries on those pages must stay consistent with it.
 
 ## Private call tracker
 
