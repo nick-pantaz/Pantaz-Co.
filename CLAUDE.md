@@ -47,6 +47,17 @@ Full brand source: https://claude.ai/code/artifact/5050bcb2-b0df-4327-a186-32d78
 
 **If a request implies changing any of the above, treat it as a real business decision worth a quick confirmation rather than a copy edit** — this project's pricing/retainer terms have been revised multiple times in-session, usually because an earlier version turned out to be unclear or inconsistent once written out. Reread the current live copy before assuming you know the terms; this file can lag the site by a commit or two.
 
+### New pricing for new leads (decided 2026-12-15, not on the catalog yet)
+
+- Every new lead is now offered **$500 setup + $125/mo, 6-month minimum** (first payment $625), with **$0 setup + $150/mo, 12-month minimum** as the fallback. The $1,000 + $200/mo premium tier is on hold.
+- The catalog (`index.html`) and About page still show the founding/retainer pricing above. Swapping them is a planned, separate change that waits until the live Stripe links for the new plans exist. Until then, don't change catalog prices unless Nick asks.
+- Prices already quoted are honoured with no end date. That includes the founding $200 / $500 Stripe links on demo "Claim this site" bars and Gary's $40/mo. Don't turn those off or edit them.
+- Until Pantaz Co. registers for GST/HST, don't charge it or write "plus HST".
+
+## Terms page (`terms.html`, served at `/terms`)
+
+Placeholder client terms for the new plans, published 2026-12-19, until a lawyer-checked client agreement exists. The page contains rules Nick confirmed: a full refund if a client cancels before launch and none after; a flat early-cancel fee of 2 months' fee (or the months left, if fewer); and the minimum term starts on the day of the first payment. A written quote overrides the page. Stripe's terms checkbox on the new payment links points here, so treat any wording change as a business decision, and update "Last updated" when the text changes. It isn't linked from the catalog yet, because the catalog still shows the old prices.
+
 ## Private call tracker
 
 `c-han35w45/index.html` is Nick's private cold-call tracker (tap Booked / No booking per call). It's **unlisted**: never link to it from `index.html` or `about.html`, never add it to a sitemap or robots.txt, and keep its `noindex` headers. Its API is `netlify/functions/calls.mjs` (path `/api/calls`), storing calls in Netlify Blobs (store `call-tracker`, key `calls`). Every request needs the passcode from the `CALLS_PASSCODE` env var, set in the Netlify UI for `pantaz-catalog` and never committed. `package.json` exists only so Netlify installs `@netlify/blobs` for that function. The site itself still has no build step.
@@ -59,13 +70,15 @@ Both pages load Umami Cloud (cookieless) from a `<script>` just before `</head>`
 
 GitHub `main` → Netlify (`pantaz-catalog` project, linked for continuous deployment) → pantaz.ca. No build command; publish directory is repo root.
 
-**Every deploy costs 15 Netlify credits, regardless of change size.** `netlify.toml`'s `ignore` rule skips a deploy when a commit touches no `*.html` file (so docs-only commits are free) — but any edit to `index.html` or `about.html`, however small, still costs one. Batch edits into a single commit/push; don't push-fix-push-fix on typos. When testing, use a local static server (a simple PowerShell `HttpListener` loop has worked fine in this environment — no Node/Python required) and verify visually (including at mobile width, e.g. 375px) before pushing.
+**Never push to `main` (which deploys) without Nick saying go in the conversation.**
+
+**Every deploy costs 15 Netlify credits, regardless of change size.** `netlify.toml`'s `ignore` rule skips a deploy when a commit touches no `*.html` file (so docs-only commits are free) — but any edit to an `.html` file (`index.html`, `about.html`, `terms.html`), however small, still costs one. Batch edits into a single commit/push; don't push-fix-push-fix on typos. When testing, use a local static server (a simple PowerShell `HttpListener` loop has worked fine in this environment — no Node/Python required) and verify visually (including at mobile width, e.g. 375px) before pushing.
 
 ## Known-real vs. known-placeholder content
 
 **Real, live, do not treat as placeholder:** the headshot (`headshot.png`), the phone number (825) 438-3626 (Nick's actual personal number — Alberta area code because he's from Alberta, not a leftover placeholder), the email `Nick@Pantaz.ca`, the "My Story" bio content on the About page.
 
-**Still placeholder / open:** job photos on the demo trades (gray boxes — stock photography is an accepted permanent fix, not just a stopgap). Payment collection (Stripe vs. invoice) isn't built into the site and isn't planned until client #1 signs.
+**Still placeholder / open:** job photos on the demo trades (gray boxes — stock photography is an accepted permanent fix, not just a stopgap). Payment collection uses Stripe payment links rather than code on the site. The live founding links ($200 Standard, $500 Showcase, since 2026-11-10) are on demo "Claim this site" bars. Links for the new $500 + $125/mo and $0 + $150/mo plans exist only in a Stripe sandbox so far: Link 1 passed a test checkout on 2026-12-19, and Link 2 hasn't been tested yet.
 
 ## Full context
 

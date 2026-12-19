@@ -3,6 +3,12 @@
 Durable record of major decisions and milestones. Kept in the repo so it survives independently of any one chat session or Artifact.
 
 
+## Terms page at pantaz.ca/terms (2026-12-19)
+
+- **Added `terms.html`**, served at `/terms`. It is a placeholder until a lawyer-checked client agreement exists. Plans: Standard $500 setup + $125/mo (6-month minimum) and No money down $0 + $150/mo (12-month minimum). Full refund if a client cancels before launch, none after. Cancelling after launch but inside the minimum term costs 2 months' fee, or the months left if fewer (Nick confirmed this on 2026-12-19). The minimum term starts on the day of the first payment. A written quote overrides the page.
+- These plans match the caller portal's Standard plan, **not** the catalog's one-time $1,200/$2,000 build + $100/mo retainer pricing. These are the new-lead prices decided on 2026-12-15. The page isn't linked from the catalog yet. Next, it gets saved as the terms URL in Stripe's public details, so the new payment links can require a terms checkbox.
+- CLAUDE.md: added the 2026-12-15 pricing decision, a section on the terms page, the "never push to main without Nick's go" rule, and the current Stripe payment-link status.
+
 ## Umami analytics on pantaz.ca and vanrooyscrap.ca (2026-12-06)
 
 - **Added Umami Cloud analytics** to the `<head>` of `index.html` and `about.html`. Umami is cookieless, so no cookie banner is needed for it. The free Hobby plan allows one website, so pantaz.ca and Gary's vanrooyscrap.ca share one Umami website (ID `63d07338-…`). Use Filter → Hostname in the Umami dashboard to see one site at a time.
